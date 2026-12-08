@@ -18,3 +18,7 @@ Playwright inspected Works, About, Services, and Contact at 390, 768, and 1440 p
 
 - Adopt clear section hierarchy, strong type, direct work links, and disclosure-based FAQs.
 - Avoid reference assets and typography, motion-dependent information, and inaccessible hover-only controls.
+
+## Motion follow-up
+
+Desktop verification completed after the browser challenge and exposed the reference homepage. An approximately 876 px hero includes a gently animated decorative backdrop. The following introduction layers visual tiles, and the work, services, and process sections include individual text and visual entrances. The portfolio applies those patterns through its own masked type entrance, orbital linework, interactive project rail, and staggered scroll reveals.

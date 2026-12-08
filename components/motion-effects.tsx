@@ -11,24 +11,26 @@ export default function MotionEffects() {
       if(marquee) marquee.dataset.visible=String(entry.isIntersecting)
     })
     if(marquee) visibility.observe(marquee)
+    const revealed=document.querySelectorAll(".section-heading, .featured .project, .rows > div, .resume, .accordion details")
+    const entrances=new IntersectionObserver(entries=>{
+      for(const {isIntersecting,target} of entries){
+        if(!isIntersecting) continue
+        target.setAttribute("data-arrived","")
+        entrances.unobserve(target)
+      }
+    },{threshold:.16})
+    for(const element of revealed){
+      if(element.getBoundingClientRect().top >= innerHeight) entrances.observe(element)
+    }
     let stop=()=>{}
     let generation=0
     async function setup(){
       stop()
       const current=++generation
       if(preference.matches) return
-      const [{default: Lenis},{gsap},{ScrollTrigger}]=await Promise.all([
-        import("lenis"),import("gsap"),import("gsap/ScrollTrigger"),
-      ])
+      const {default: Lenis}=await import("lenis")
       if(current!==generation || preference.matches) return
-      gsap.registerPlugin(ScrollTrigger)
       const lenis=new Lenis({autoRaf:true,allowNestedScroll:true})
-      lenis.on("scroll",ScrollTrigger.update)
-      const context=gsap.context(()=>{
-        for(const heading of document.querySelectorAll(".section-heading")){
-          gsap.fromTo(heading,{y:9},{y:0,duration:.65,ease:"power2.out",scrollTrigger:{trigger:heading,start:"top 95%",once:true}})
-        }
-      })
       const cursor=document.querySelector<HTMLElement>(".pointer-accent")
       const pointerMoved=(event:PointerEvent)=>{
         if(cursor && event.pointerType==="mouse"){
@@ -40,7 +42,6 @@ export default function MotionEffects() {
       stop=()=>{
         window.removeEventListener("pointermove",pointerMoved)
         if(cursor) delete cursor.dataset.active
-        context.revert()
         lenis.destroy()
       }
     }
@@ -59,6 +60,7 @@ export default function MotionEffects() {
       generation++
       stop()
       visibility.disconnect()
+      entrances.disconnect()
       window.removeEventListener("wheel",start)
       window.removeEventListener("touchstart",start)
       window.removeEventListener("pointermove",start)

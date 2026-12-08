@@ -1,0 +1,45 @@
+"use client"
+
+import Link from "next/link"
+import {useRef,useState} from "react"
+import {projects} from "@/content/site"
+
+export function WorkRail(){
+  const rail=useRef<HTMLUListElement>(null)
+  function move(direction:number){
+    const track=rail.current
+    const item=track?.querySelector("li")
+    if(!track || !item) return
+    const gap=parseFloat(getComputedStyle(track).columnGap)||0
+    const distance=item.getBoundingClientRect().width+gap
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches
+    track.scrollBy({left:direction*distance,behavior:reduce ? "auto" : "smooth"})
+  }
+
+  return <section className="work-reel" aria-labelledby="reel-title">
+    <div className="frame reel-bar">
+      <h2 className="eyebrow" id="reel-title">Project previews</h2>
+      <div className="reel-buttons">
+        <button onClick={()=>move(-1)} aria-label="Scroll previews left" aria-controls="reel-track">←</button>
+        <button onClick={()=>move(1)} aria-label="Scroll previews right" aria-controls="reel-track">→</button>
+      </div>
+    </div>
+    <ul id="reel-track" className="reel-track" ref={rail}>
+      {projects.map(project=><li key={project.slug}>
+        <Link href={"/works/"+project.slug} prefetch={false} className={"reel-item "+project.slug}>
+          <div className="reel-visual" aria-hidden="true"><i/><i/><i/><strong>{project.name}</strong></div>
+          <p>{project.name}<span aria-hidden="true">↗</span></p>
+        </Link>
+      </li>)}
+    </ul>
+  </section>
+}
+
+export function TechMarquee(){
+  const [paused,setPaused]=useState(false)
+  return <div className="marquee" data-paused={paused}>
+    <span className="sr-only">React, Firebase, Next.js, TypeScript, Claude Code and Vercel</span>
+    <div aria-hidden="true">{Array.from({length:4},(_,i)=><span key={i}>React ◆ Firebase ◆ Next.js ◆ TypeScript ◆ Claude Code ◆ Vercel ◆ </span>)}</div>
+    <button onClick={()=>setPaused(value=>!value)} aria-label={paused ? "Resume technology marquee" : "Pause technology marquee"}>{paused ? "▷" : "Ⅱ"}</button>
+  </div>
+}
