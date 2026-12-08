@@ -1,0 +1,35 @@
+import {readFile} from "node:fs/promises"
+import {join} from "node:path"
+import {compileMDX} from "next-mdx-remote/rsc"
+import {notFound} from "next/navigation"
+import {projects} from "@/content/site"
+import {ButtonLink} from "@/components/ui"
+import {metadataFor} from "@/lib/metadata"
+
+type Props={params:Promise<{slug:string}>}
+export const dynamicParams=false
+export function generateStaticParams(){return projects.map(({slug})=>({slug}))}
+export async function generateMetadata({params}:Props){
+  const {slug}=await params
+  const project=projects.find(p=>p.slug===slug)
+  if(!project) notFound()
+  return metadataFor(project.name,project.description,"/works/"+slug)
+}
+export default async function CaseStudy({params}:Props){
+  const {slug}=await params
+  const index=projects.findIndex(p=>p.slug===slug)
+  if(index<0) notFound()
+  const project=projects[index]
+  const next=projects[(index+1)%projects.length]
+  const source=await readFile(join(process.cwd(),"content","case-studies",project.slug+".mdx"),"utf8")
+  const {content}=await compileMDX({source,options:{parseFrontmatter:true}})
+  return <article className="frame page">
+    <header className="page-heading"><p className="eyebrow">{project.category}</p><h1>{project.name}</h1><p>{project.description}</p></header>
+    <p className="stack">{project.stack.join(" · ")}</p>
+    <div className="actions">{project.live && <ButtonLink href={project.live}>Live site</ButtonLink>}{project.repo && <ButtonLink href={project.repo} secondary>GitHub</ButtonLink>}</div>
+    <div className="prose">{content}
+      <h2>Architecture</h2><ol className="architecture" aria-label="Architecture flow">{project.flow.map((step,i)=><li key={step}>{i>0 && <span aria-hidden="true">→ </span>}{step}</li>)}</ol>
+    </div>
+    <div className="case-next"><ButtonLink href={"/works/"+next.slug}>Next project · {next.name}</ButtonLink></div>
+  </article>
+}

@@ -1,0 +1,113 @@
+"use client"
+import Link from "next/link"
+import {useEffect, useRef, useState} from "react"
+import {usePathname} from "next/navigation"
+import {animate, inView} from "motion"
+import {categories, projects, site, types} from "@/content/site"
+import {ProjectCard} from "./ui"
+
+export function Header() {
+  const [menu,setMenu] = useState(false)
+  const [query,setQuery] = useState("")
+  const path = usePathname()
+  const search = useRef<HTMLDialogElement>(null)
+  const mobile = useRef<HTMLDialogElement>(null)
+  const routes = [...site.nav,...projects.map(p => ({label:p.name,href:"/works/"+p.slug})),{label:"Résumé",href:"/resume.pdf"}]
+  function openSearch() {setQuery("");search.current?.showModal()}
+  useEffect(() => {
+    const keyboard = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault()
+        if (search.current?.open) search.current.close()
+        else {setQuery(""); search.current?.showModal()}
+      }
+    }
+    const scroll = () => {
+      const total = document.documentElement.scrollHeight - innerHeight
+      document.documentElement.style.setProperty("--scroll-progress", String(total > 0 ? scrollY / total : 0))
+    }
+    window.addEventListener("keydown",keyboard)
+    window.addEventListener("scroll",scroll,{passive:true})
+    window.addEventListener("resize",scroll)
+    scroll()
+    return () => {
+      window.removeEventListener("keydown",keyboard)
+      window.removeEventListener("scroll",scroll)
+      window.removeEventListener("resize",scroll)
+    }
+  },[])
+  function toggleTheme() {
+    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light"
+    document.documentElement.dataset.theme = theme
+    try {localStorage.setItem("theme",theme)} catch {}
+  }
+  return <><div className="progress" aria-hidden="true"/><header className="top">
+    <div className="frame nav"><Link href="/" className="brand" aria-label="Rahul Muttukuru home">RM<span>.</span></Link>
+    <nav className="desktop-nav" aria-label="Main">{site.nav.map(route => <Link key={route.href} href={route.href} aria-current={path.startsWith(route.href) ? "page" : undefined}>{route.label}</Link>)}</nav>
+    <div className="controls"><button onClick={openSearch} aria-label="Open search (Control or Command K)">⌕</button><button onClick={toggleTheme} aria-label="Toggle color theme">◐</button><button className="menu-toggle" aria-expanded={menu} onClick={()=>{mobile.current?.showModal();setMenu(true)}}>Menu</button></div></div>
+  </header>
+  <dialog ref={mobile} className="mobile-menu" aria-label="Navigation" onClose={()=>setMenu(false)}>
+    <button onClick={()=>mobile.current?.close()}>Close ×</button>
+    <nav aria-label="Main">{site.nav.map(route=><Link onClick={()=>mobile.current?.close()} key={route.href} href={route.href}>{route.label}</Link>)}</nav>
+  </dialog>
+  <dialog ref={search} className="command" aria-label="Search portfolio">
+    <div className="command-controls"><input type="search" aria-label="Search pages and projects" placeholder="Search pages and projects…" value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>search.current?.close()} aria-label="Close search">×</button></div>
+    <ul>{routes.filter(r=>r.label.toLowerCase().includes(query.trim().toLowerCase())).map(route=><li key={route.href}><Link onClick={()=>search.current?.close()} href={route.href}>{route.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+  </dialog></>
+}
+
+export function WorkFilter() {
+  const [category,setCategory]=useState<string>("All")
+  const [query,setQuery]=useState("")
+  const matches=projects.filter(p=>(category==="All" || p.category===category) &&
+    [p.name,p.description,p.category,...p.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
+  return <><div className="filters"><label>Search projects<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, category or stack"/></label>
+    <div className="chips" aria-label="Project categories">{["All",...categories].map(item=><button key={item} aria-pressed={item===category} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
+    <p className="muted" role="status">{matches.length === 0 ? "No projects match." : matches.length+" "+(matches.length===1 ? "project" : "projects")}</p>
+    <div className="projects">{matches.map(p=><ProjectCard key={p.slug} project={p}/>)}</div></>
+}
+
+export function CopyEmail() {
+  const [status,setStatus]=useState("")
+  useEffect(()=>{if (!status) return;const timer=setTimeout(()=>setStatus(""),3000);return ()=>clearTimeout(timer)},[status])
+  return <><button className="button secondary" onClick={async()=>{try{await navigator.clipboard.writeText(site.email);setStatus("Email copied.")}catch{setStatus("Copy unavailable. Select the email address to copy it.")}}}>Copy email</button>
+    <div role="status" className={status ? "toast" : "sr-only"}>{status}</div></>
+}
+
+export function HireForm() {
+  const [status,setStatus]=useState("")
+  const [busy,setBusy]=useState(false)
+  return <form className="hire-form" onSubmit={async event=>{
+    event.preventDefault()
+    const form=event.currentTarget
+    setBusy(true)
+    setStatus("")
+    try {
+      const result=await fetch("/api/hire",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
+      const data=await result.json()
+      setStatus(data.message)
+      if(result.ok) form.reset()
+    } catch {setStatus("Couldn’t send your message. Please try again or email me directly.")}
+    finally {setBusy(false)}
+  }}>
+    <label>Name<input name="name" autoComplete="name" minLength={2} maxLength={100} required/></label>
+    <label>Email<input type="email" name="email" autoComplete="email" maxLength={254} required/></label>
+    <label>Inquiry type<select name="type" required defaultValue=""><option value="" disabled>Select an inquiry type</option>{types.map(type=><option key={type}>{type}</option>)}</select></label>
+    <label hidden>Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
+    <label>Message<textarea name="message" minLength={10} maxLength={4000} rows={6} required/></label>
+    <button className="button" disabled={busy}>{busy ? "Sending…" : "Send inquiry"} <span aria-hidden="true">↗</span></button>
+    <p role="status">{status}</p>
+  </form>
+}
+
+export function Counter({value}: {value:number}) {
+  const ref=useRef<HTMLSpanElement>(null)
+  useEffect(()=>{
+    const el=ref.current
+    if(!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let controls: ReturnType<typeof animate> | undefined
+    const stop=inView(el,()=>{controls=animate(0,value,{duration:.65,onUpdate:v=>{el.textContent=String(Math.round(v))}})})
+    return ()=>{stop(); controls?.stop()}
+  },[value])
+  return <><span aria-hidden="true" ref={ref}>{value}</span><span className="sr-only">{value}</span></>
+}
