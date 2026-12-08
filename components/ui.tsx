@@ -2,7 +2,7 @@ import Link from "next/link"
 import {copy, projects} from "@/content/site"
 
 export function ButtonLink({href, children, secondary=false}: {href:string,children:React.ReactNode,secondary?:boolean}) {
-  return <Link href={href} className={secondary ? "button secondary" : "button"}>{children}<span aria-hidden="true">↗</span></Link>
+  return <Link href={href} prefetch={false} className={secondary ? "button secondary" : "button"}>{children}<span aria-hidden="true">↗</span></Link>
 }
 
 export function SectionHeader({label, title}: {label?:string,title:string}) {
@@ -22,7 +22,7 @@ export function Accordion({items}: {items:readonly (readonly string[])[]}) {
 }
 
 export function ProjectCard({project}: {project:typeof projects[number]}) {
-  return <Link href={'/works/'+project.slug} className="project">
+  return <Link href={'/works/'+project.slug} prefetch={false} className="project">
     <div className={'art '+project.slug} aria-hidden="true">
       <div className="art-window"><div className="art-bar"><i/><i/><i/></div><span>{project.name}</span><div className="art-lines"><i/><i/><i/><i/><i/><i/><i/></div></div>
     </div>

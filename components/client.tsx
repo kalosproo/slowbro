@@ -2,7 +2,6 @@
 import Link from "next/link"
 import {useEffect, useRef, useState} from "react"
 import {usePathname} from "next/navigation"
-import {animate, inView} from "motion"
 import {categories, projects, site, types} from "@/content/site"
 import {ProjectCard} from "./ui"
 
@@ -42,7 +41,7 @@ export function Header() {
     try {localStorage.setItem("theme",theme)} catch {}
   }
   return <><div className="progress" aria-hidden="true"/><header className="top">
-    <div className="frame nav"><Link href="/" className="brand" aria-label="Rahul Muttukuru home">RM<span>.</span></Link>
+    <div className="frame nav"><Link href="/" className="brand" aria-label="RM. home">RM<span>.</span></Link>
     <nav className="desktop-nav" aria-label="Main">{site.nav.map(route => <Link key={route.href} href={route.href} aria-current={path.startsWith(route.href) ? "page" : undefined}>{route.label}</Link>)}</nav>
     <div className="controls"><button onClick={openSearch} aria-label="Open search (Control or Command K)">⌕</button><button onClick={toggleTheme} aria-label="Toggle color theme">◐</button><button className="menu-toggle" aria-expanded={menu} onClick={()=>{mobile.current?.showModal();setMenu(true)}}>Menu</button></div></div>
   </header>
@@ -105,9 +104,15 @@ export function Counter({value}: {value:number}) {
   useEffect(()=>{
     const el=ref.current
     if(!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    let controls: ReturnType<typeof animate> | undefined
-    const stop=inView(el,()=>{controls=animate(0,value,{duration:.65,onUpdate:v=>{el.textContent=String(Math.round(v))}})})
-    return ()=>{stop(); controls?.stop()}
+    let stop=()=>{}
+    let cancelled=false
+    void import("motion").then(({animate,inView})=>{
+      if(cancelled) return
+      let controls: ReturnType<typeof animate> | undefined
+      const disconnect=inView(el,()=>{controls=animate(0,value,{duration:.65,onUpdate:v=>{el.textContent=String(Math.round(v))}})})
+      stop=()=>{disconnect();controls?.stop()}
+    })
+    return ()=>{cancelled=true;stop()}
   },[value])
   return <><span aria-hidden="true" ref={ref}>{value}</span><span className="sr-only">{value}</span></>
 }

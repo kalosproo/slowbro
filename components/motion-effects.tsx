@@ -6,6 +6,11 @@ export default function MotionEffects() {
   const path=usePathname()
   useEffect(()=>{
     const preference=matchMedia("(prefers-reduced-motion: reduce)")
+    const marquee=document.querySelector<HTMLElement>(".marquee")
+    const visibility=new IntersectionObserver(([entry])=>{
+      if(marquee) marquee.dataset.visible=String(entry.isIntersecting)
+    })
+    if(marquee) visibility.observe(marquee)
     let stop=()=>{}
     let generation=0
     async function setup(){
@@ -39,10 +44,26 @@ export default function MotionEffects() {
         lenis.destroy()
       }
     }
-    void setup()
+    let engaged=false
+    const start=()=>{
+      if(engaged) return
+      engaged=true
+      void setup()
+    }
+    window.addEventListener("wheel",start,{passive:true})
+    window.addEventListener("touchstart",start,{passive:true})
+    window.addEventListener("pointermove",start,{passive:true})
     const changed=()=>void setup()
     preference.addEventListener("change",changed)
-    return ()=>{generation++;stop();preference.removeEventListener("change",changed)}
+    return ()=>{
+      generation++
+      stop()
+      visibility.disconnect()
+      window.removeEventListener("wheel",start)
+      window.removeEventListener("touchstart",start)
+      window.removeEventListener("pointermove",start)
+      preference.removeEventListener("change",changed)
+    }
   },[path])
   return <div className="pointer-accent" aria-hidden="true"/>
 }

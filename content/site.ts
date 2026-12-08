@@ -28,12 +28,12 @@ type Project = {
 }
 
 export const projects: Project[] = [
-  {slug:"finvace",name:"Finvace",category:"Fintech",description:"One portfolio for crypto, funds, and stocks, with a trade journal alongside your holdings.",stack:["React","Firebase","CoinGecko","mfapi.in","Twelve Data"],repo:"https://github.com/kalosproo/Finvace",flow:["Market data APIs","Normalized prices","Portfolio + journal"]},
-  {slug:"u-do",name:"U.Do",category:"Productivity",description:"Tasks, habits, money and planning in one place. Browse before signing in.",stack:["React","Firebase Auth","Firestore","Cloud Functions"],repo:"https://github.com/kalosproo/u-do",flow:["React workspace","Firebase Auth","Cloud Functions + Firestore"]},
-  {slug:"yoururl",name:"YourURL",category:"SaaS",description:"A URL shortener with accounts, link management, billing and a custom domain.",stack:["Next.js 15","MongoDB","NextAuth v5","Razorpay"],live:"https://yoururl.in",flow:["Dashboard or short link","Next.js","MongoDB / NextAuth / Razorpay"]},
+  {slug:"finvace",name:"Finvace",category:"Fintech",description:"One portfolio for crypto, funds, and stocks, with a trade journal alongside your holdings.",stack:["React","Firebase","CoinGecko","mfapi.in","Twelve Data"],repo:"https://github.com/kalosproo/Finvace",live:"https://finvace.vercel.app",flow:["Market data APIs","Normalized prices","Portfolio + journal"]},
+  {slug:"u-do",name:"U.Do",category:"Productivity",description:"Tasks, habits, money and planning in one place. Browse before signing in.",stack:["React","Firebase Auth","Firestore","Cloud Functions"],repo:"https://github.com/kalosproo/u-do",live:"https://u-do-sigma.vercel.app",flow:["React workspace","Firebase Auth","Cloud Functions + Firestore"]},
+  {slug:"yoururl",name:"YourURL",category:"SaaS",description:"A URL shortener with accounts, link management, billing and a custom domain.",stack:["Next.js 15","MongoDB","NextAuth v5","Razorpay"],live:"https://yoururl.in",repo:"https://github.com/kalosproo/your-url",flow:["Dashboard or short link","Next.js","MongoDB / NextAuth / Razorpay"]},
   {slug:"loggy-gig",name:"Loggy Gig",category:"Mobile",description:"Gig earnings tracking for the web and Android.",stack:["React","Firebase","Google Auth","Android WebView"],flow:["Web / Android WebView","React","Firebase"]},
   {slug:"lifeos-graphy",name:"LifeOS Graphy",category:"Productivity",description:"A mood tracker with Google sign-in.",stack:["Next.js","Firebase","Firestore"],live:"https://lifeos-graphy.vercel.app",flow:["Next.js mood tracker","Google sign-in","Firestore"]},
-  {slug:"upfix",name:"Upfix / CampusFix",category:"Civic-tech",description:"Report campus issues, assign responsibility, and confirm resolutions.",stack:["Next.js","TypeScript","Tailwind","shadcn/ui","PostgreSQL","Drizzle"],flow:["Student report","Staff assignment and resolution","Confirm or reopen"]},
+  {slug:"upfix",name:"Upfix / CampusFix",category:"Civic-tech",description:"Report campus issues, assign responsibility, and confirm resolutions.",stack:["Next.js","TypeScript","Tailwind","shadcn/ui","PostgreSQL","Drizzle"],repo:"https://github.com/kalosproo/UpFix",live:"https://upfix.vercel.app",flow:["Student report","Staff assignment and resolution","Confirm or reopen"]},
 ]
 export const services = [
   ["Build","Full-stack web applications with authentication, storage and integrations."],
