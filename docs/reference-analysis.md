@@ -22,3 +22,5 @@ Playwright inspected Works, About, Services, and Contact at 390, 768, and 1440 p
 ## Motion follow-up
 
 Desktop verification completed after the browser challenge and exposed the reference homepage. An approximately 876 px hero includes a gently animated decorative backdrop. The following introduction layers visual tiles, and the work, services, and process sections include individual text and visual entrances. The portfolio applies those patterns through its own masked type entrance, orbital linework, interactive project rail, and staggered scroll reveals.
+
+A second browser walkthrough confirmed that the opening occupies the viewport and the project sequence pairs large visuals with case-study links. The RM. homepage now uses a full-height hero with an animated gold disc and an uninterrupted sequence of three wide project illustrations. Captions sit beneath the illustrations and reveal after the art enters the viewport. The hero's work link jumps directly to that sequence.

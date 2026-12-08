@@ -31,6 +31,22 @@ export function ProjectCard({project}: {project:typeof projects[number]}) {
   </Link>
 }
 
+export function ProjectFeature({project}: {project:typeof projects[number]}) {
+  return <article className={"project-feature "+project.slug}>
+    <Link className="feature-preview" href={"/works/"+project.slug} prefetch={false} aria-label={project.name+" case study"}>
+      <div className="feature-art" aria-hidden="true">
+        <div className="feature-window">
+          <div className="art-bar"><i/><i/><i/></div>
+          <strong>{project.name}</strong>
+          <div className="feature-layout"><i/><i/><i/><i/><i/><i/><i/></div>
+        </div>
+      </div>
+      <span className="feature-arrow" aria-hidden="true">↗</span>
+    </Link>
+    <div className="feature-notes"><div><p className="eyebrow">{project.category}</p><h3>{project.name}</h3></div><p>{project.description}</p><ButtonLink href={"/works/"+project.slug} secondary>View case study<span className="sr-only"> for {project.name}</span></ButtonLink></div>
+  </article>
+}
+
 export function Resume() {
   return <aside className="resume"><div><p className="eyebrow">PDF</p><h3>Résumé</h3></div><ButtonLink href="/resume.pdf" secondary>{copy.resume}</ButtonLink></aside>
 }

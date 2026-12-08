@@ -11,7 +11,7 @@ export default function MotionEffects() {
       if(marquee) marquee.dataset.visible=String(entry.isIntersecting)
     })
     if(marquee) visibility.observe(marquee)
-    const revealed=document.querySelectorAll(".section-heading, .featured .project, .rows > div, .resume, .accordion details")
+    const revealed=document.querySelectorAll(".section-heading, .project-feature, .rows > div, .resume, .accordion details")
     const entrances=new IntersectionObserver(entries=>{
       for(const {isIntersecting,target} of entries){
         if(!isIntersecting) continue
