@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from "react"
 import {usePathname} from "next/navigation"
 import {categories, projects, site, types} from "@/content/site"
 import {ProjectCard} from "./ui"
+import {SoundToggle} from "./sound-toggle"
 import {motion,MotionConfig} from "motion/react"
 
 export function Header() {
@@ -44,7 +45,7 @@ export function Header() {
   return <><div className="progress" aria-hidden="true"/><header className="top">
     <div className="frame nav"><Link href="/" className="brand" aria-label="RM. home">RM<span>.</span></Link>
     <nav className="desktop-nav" aria-label="Main">{site.nav.map(route => <Link key={route.href} href={route.href} aria-current={path.startsWith(route.href) ? "page" : undefined}>{route.label}</Link>)}</nav>
-    <div className="controls"><button onClick={openSearch} aria-label="Open search (Control or Command K)">⌕</button><button onClick={toggleTheme} aria-label="Toggle color theme">◐</button><button className="menu-toggle" aria-expanded={menu} onClick={()=>{mobile.current?.showModal();setMenu(true)}}>Menu</button></div></div>
+    <div className="controls"><SoundToggle/><button onClick={openSearch} aria-label="Open search (Control or Command K)">⌕</button><button onClick={toggleTheme} aria-label="Toggle color theme">◐</button><button className="menu-toggle" aria-expanded={menu} onClick={()=>{mobile.current?.showModal();setMenu(true)}}>Menu</button></div></div>
   </header>
   <dialog ref={mobile} className="mobile-menu" aria-label="Navigation" onClose={()=>setMenu(false)}>
     <button onClick={()=>mobile.current?.close()}>Close ×</button>

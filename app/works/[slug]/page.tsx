@@ -29,8 +29,14 @@ export default async function CaseStudy({params}:Props){
     <ProjectArt slug={project.slug}/>
     <p className="stack">{project.stack.join(" · ")}</p>
     <div className="actions">{project.live && <ButtonLink href={project.live}>Live site</ButtonLink>}{project.repo && <ButtonLink href={project.repo} secondary>GitHub</ButtonLink>}</div>
-    <div className="prose">{content}
-      <h2>Architecture</h2><ol className="architecture" aria-label="Architecture flow">{project.flow.map((step,i)=><li key={step}>{i>0 && <span aria-hidden="true">→ </span>}{step}</li>)}</ol>
+    <div className="case-body">
+      <div className="prose">{content}</div>
+      <aside>
+        <h2 className="eyebrow">Project workflow</h2>
+        <ol className="architecture">{project.flow.map((step,i)=>
+          <li key={step}><span>{i+1}. </span>{step}</li>
+        )}</ol>
+      </aside>
     </div>
     <div className="case-next"><ButtonLink href={"/works/"+next.slug}>Next project · {next.name}</ButtonLink></div>
   </article>

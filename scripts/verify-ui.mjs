@@ -34,6 +34,12 @@ try {
   }
   const page=await browser.newPage({viewport:{width:360,height:800},permissions:["clipboard-read","clipboard-write"]})
   await page.goto(base)
+  const sound=page.getByRole("button",{name:"Sound effects"})
+  await sound.click()
+  await page.waitForSelector('[data-sound][aria-pressed=true]')
+  await sound.click()
+  assert.equal(await sound.getAttribute("aria-pressed"),"false")
+  assert.deepEqual(await page.locator(".project-feature h3").allTextContents(),["U.Do","Trailmark","Loggy Gig / GigTrack"])
   assert.equal(await page.locator(".hero-name > span").first().evaluate(el=>getComputedStyle(el).animationName),"hero-type")
   assert.equal(await page.locator(".hero").evaluate(el=>el.getBoundingClientRect().bottom >= innerHeight - 1),true)
   await page.getByRole("link",{name:"View work",exact:true}).click()

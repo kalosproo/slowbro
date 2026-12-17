@@ -7,3 +7,10 @@ I gave players two ways to begin a review. They can paste a PGN or look up recen
 
 ## How it works
 Stockfish runs in the browser. Players can inspect variations, see how a move was classified, and replay a mistake.
+
+## Turning analysis into practice
+An accuracy score gives a summary of a game. I wanted a player to be able to return to the position where a different move mattered.
+
+Import a game, inspect a classified move and follow a variation. Return to a mistake in practice mode and try another move from the same position.
+
+I used chess.js for game logic and a single-threaded Stockfish WebAssembly engine for browser analysis.

@@ -4,7 +4,7 @@ export const site = {
   tagline: "Not building apps. Building solutions.",
   location: "Tirupati, Andhra Pradesh, India",
   email: "Muttukururahul@gmail.com",
-  url: "https://muttukururahul.vercel.app",
+  url: "https://rahulmuttukuru.vercel.app",
   github: "https://github.com/kalosproo",
   linkedin: "https://linkedin.com/in/muttukururahul",
   instagram: "https://www.instagram.com/rahul_muttukuru/",
@@ -84,6 +84,12 @@ export const projects: Project[] = [
     flow: ["Plan agenda","Record decisions","Assign follow-ups"],
   },
 ]
+export const selectedWork = ["u-do","trailmark","loggy-gig"].map(slug=>{
+  const project=projects.find(item=>item.slug===slug)
+  if(!project) throw new Error("Unknown selected project "+slug)
+  return project
+})
+
 export const services = [
   ["Build","Full-stack web applications with authentication, storage and integrations."],
   ["Design","Product flows, prototypes and interfaces built around the task at hand."],

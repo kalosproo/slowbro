@@ -62,11 +62,25 @@ dialog::backdrop {background:#000a}
 .hero-meta,.hero-base {position:relative;animation:hero-caption 900ms var(--ease) both}
 .hero-base {animation-delay:210ms}
 .hero-orbit {position:absolute;z-index:-1;pointer-events:none;right:calc(var(--gutter) * -.25);top:50%;width:min(66vw,66svh);aspect-ratio:1;translate:-2% -50%;opacity:.75;animation:orbit-in 1.9s var(--ease) both}
-.hero-disc {position:absolute;inset:8%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 48%,transparent);background:radial-gradient(circle at 35% 26%,color-mix(in srgb,var(--accent) 36%,transparent),transparent 62%), repeating-radial-gradient(circle at 48% 50%,transparent 0 8px,color-mix(in srgb,var(--accent) 30%,transparent) 9px 10px);box-shadow:0 0 110px color-mix(in srgb,var(--accent) 16%,transparent);animation:disc-turn 4.2s var(--ease) both}
-@keyframes disc-turn {from{transform:rotate(-60deg) scale(.76)}to{transform:rotate(14deg) scale(1)}}
-.hero-orbit i {position:absolute;inset:12%;border:1px solid var(--line);border-radius:50%;transform:rotate(-31deg) scaleY(.46)}
-.hero-orbit i:nth-child(2) {transform:rotate(5deg) scaleY(.46)}
-.hero-orbit i:last-child {transform:rotate(41deg) scaleY(.46)}
+.hero-orbit {perspective:1050px}
+.sculpture {position:absolute;inset:6%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateZ(-18deg)}
+.sculpture i {position:absolute;inset:4% 14%;border:2px solid var(--accent);border-radius:48% 52% 46% 54%;box-shadow:inset 0 0 16px #eeb56522,0 0 10px #f1b75422}
+.sculpture i:nth-child(3n) {border-color:var(--paper)}
+.sculpture i:nth-child(even) {inset:13% 20%}
+.controls [aria-pressed=true] {color:var(--accent)}
+.page-enter {animation:page-in .55s var(--ease)}
+@keyframes page-in {from{opacity:.45;translate:0 14px}to{opacity:1;translate:0}}
+.case-body {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--gutter);align-items:start}
+.case-body aside {position:sticky;top:2rem;margin-top:2.4rem;padding:1.5rem;border:1px solid var(--line);background:var(--surface)}
+.case-body .architecture {display:grid;margin-top:1rem}
+.case-body .architecture li {border:0;border-bottom:1px solid var(--line);padding:.8rem 0}
+.case-body .architecture span {color:var(--accent)}
+@media(max-width:760px){
+  .case-body {grid-template-columns:minmax(0,1fr);gap:0}
+  .case-body aside {position:static}
+  .controls {gap:0}
+  .hero-orbit {opacity:.42;animation:none}
+}
 @keyframes hero-type {from{clip-path:inset(-25% -4% 100% -4%);transform:translateY(.7em)}to{clip-path:inset(-25% -4% -25% -4%);transform:none}}
 @keyframes hero-caption {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes orbit-in {from{opacity:0;transform:rotate(-18deg) scale(.8)}to{opacity:.75;transform:none}}

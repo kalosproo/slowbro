@@ -18,3 +18,10 @@ Next.js 15 handles the app and redirects. MongoDB stores users and links, and Ne
 ## Outcome
 I deployed YourURL at yoururl.in.
 {/* TODO: Check live-domain availability and confirm metrics and screens. */}
+
+## Following a short link
+The person managing a link and the visitor opening it have different goals. I built a separate path for each.
+
+The account owner signs in and manages saved destinations from a dashboard. A visitor opens a short URL and Next.js resolves the stored destination.
+
+MongoDB holds the link records. NextAuth manages account access, and Razorpay handles the payment step.

@@ -18,3 +18,10 @@ CoinGecko provides crypto prices, mfapi.in provides Indian mutual fund NAVs, and
 ## Outcome
 I launched and iterated on Finvace.
 {/* TODO: Confirm metrics and screens. */}
+
+## Reviewing a position
+A price chart can show what changed after a trade. The journal adds the missing context about why the position was opened.
+
+Review a holding alongside its journal entry, then compare it with the rest of the portfolio. Crypto prices, equity prices and mutual fund NAVs arrive through different providers.
+
+I kept provider-specific details in the price layer. Holdings and journal entries stay associated with the signed-in account in Firebase.

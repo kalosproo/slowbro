@@ -7,3 +7,10 @@ I built a monthly emotion chart so individual ratings can be read in the context
 
 ## How it works
 The tracker supports local mood data and signed-in Firestore sync. A chart export creates a snapshot of the selected month.
+
+## Reading a month at a glance
+A mood rating is a single observation. Placing each rating on a monthly chart makes changes between days easier to follow.
+
+Choose a month, enter daily ratings and revisit a day to update it. The export uses the selected month and year.
+
+The React interface listens for changes to the signed-in user’s monthly Firestore document. Local records support use before syncing.

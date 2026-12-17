@@ -31,7 +31,18 @@ export default function MotionEffects() {
         gsap.registerPlugin(ScrollTrigger)
         const media=gsap.matchMedia()
         media.add("(prefers-reduced-motion: no-preference)",()=>{
+          const sculpture=document.querySelector(".sculpture")
+          if(sculpture){
+            gsap.fromTo(sculpture,{rotationY:-95,rotationX:-40,scale:.72},
+              {rotationY:0,rotationX:-22,scale:1,duration:1.9,ease:"power3.out"})
+            gsap.to(".sculpture i",{
+              rotationZ:145,stagger:.035,ease:"none",
+              scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.55}
+            })
+          }
           for(const art of document.querySelectorAll(".project-feature .project-art, article.page > .project-art")){
+            gsap.fromTo(art,{transformPerspective:1100,rotationX:16,rotationY:-7,scale:.9},
+              {rotationX:0,rotationY:0,scale:1,ease:"none",scrollTrigger:{trigger:art.parentElement,start:"top bottom",end:"top 20%",scrub:.4}})
             gsap.timeline({scrollTrigger:{trigger:art,start:"top 98%",end:"center 52%",scrub:.45}})
               .fromTo(art.querySelector(".art-trace"),{strokeDashoffset:1},{strokeDashoffset:0,ease:"none"},0)
               .fromTo(art.querySelector("svg"),{scale:.78,rotation:-6},{scale:1,rotation:0,ease:"power2.out"},0)

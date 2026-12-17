@@ -7,3 +7,10 @@ I designed the timer around the current session. Checking in starts the clock an
 
 ## How it works
 I grouped sessions by date so a break between shifts doesn’t erase the work already logged that day.
+
+## Handling a split shift
+A single start and end time can count a long break as work. I treated each check-in and check-out pair as a separate session.
+
+An active timer shows that a session is running. The available actions change with the session state to prevent a second check-in.
+
+The daily summary combines completed sessions. Date-based deletion lets the user remove a particular day’s records.
