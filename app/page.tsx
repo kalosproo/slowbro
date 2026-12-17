@@ -1,18 +1,32 @@
-import {Accordion, Badge, ButtonLink, ProjectFeature, Resume, Rows, SectionHeader} from "@/components/ui"
+import Image from "next/image"
+import {Accordion, ButtonLink, ProjectFeature, Resume, Rows, SectionHeader} from "@/components/ui"
 import {TechMarquee,WorkRail} from "@/components/work-rail"
 import {copy, faq, now, process, selectedWork, services, site} from "@/content/site"
 
 export default function Home() {
   return <>
-    <section className="frame hero">
-      <div className="hero-orbit" aria-hidden="true">
-        <div className="sculpture">{Array.from({length:18},(_,index)=>
-          <i key={index} style={{transform:"rotateY("+index*10+"deg) rotateX(24deg)"}}/>
-        )}</div>
+    <section className="hero">
+      <div className="poster">
+        <h1 className="hero-name" aria-label={site.name}><span>Rahul</span></h1>
+        <div className="portrait"><Image priority unoptimized src="/rahul.webp" width={1254} height={1254} alt="Illustration of Rahul Muttukuru"/></div>
+        <div className="poster-links">
+          <p>{site.role}</p>
+          <a href="#selected-work">View work <b aria-hidden="true">↗</b></a>
+          <a href="/contact">Get in touch</a>
+        </div>
       </div>
-      <div className="hero-meta"><p className="eyebrow">{site.role}</p><Badge>{site.availability}</Badge></div>
-      <h1><span className="hero-name"><span>Rahul</span></span><em className="hero-name"><span>Muttukuru<b>.</b></span></em></h1>
-      <div className="hero-base"><div><p className="tagline">{site.tagline}</p><p className="eyebrow">{site.location}</p></div><div className="actions"><a className="button" href="#selected-work">View work <span aria-hidden="true">↓</span></a><ButtonLink href="/contact" secondary>Hire me</ButtonLink></div></div>
+      <aside className="intro">
+        <p>Hi, I’m <strong>Rahul.</strong> I design and build <strong>web apps</strong> for everyday tasks, from managing money to planning trips.</p>
+        <div className="cv">
+          <span>Résumé</span>
+          <div>Rahul Muttukuru<small>{site.role}</small><a href="/resume.pdf" download>Download CV <b aria-hidden="true">↓</b></a></div>
+          <span>{site.availability}</span>
+        </div>
+      </aside>
+    </section>
+    <section className="frame statement">
+      <h2>I build tools for the things I do every day. <span>Track my work, plan a trip, or make time to focus.</span></h2>
+      <div>{["Next.js","React","TypeScript","Firebase","MongoDB","Vercel"].map(skill=><span key={skill}>{skill}</span>)}</div>
     </section>
     <section className="frame section showcase" id="selected-work" tabIndex={-1}>
       <SectionHeader title={copy.workTitle} label="Portfolio"/>
@@ -24,8 +38,8 @@ export default function Home() {
     <section className="frame section"><SectionHeader title="What I do"/><Rows items={services}/></section>
     <section className="frame section split"><div><SectionHeader title={copy.aiTitle}/><p>{copy.aiBody}</p></div><div><SectionHeader title="Process"/><ol>{process.map(step=><li key={step}>{step}</li>)}</ol></div></section>
     <section className="frame section"><SectionHeader title="Now" label="Bujji"/><Rows items={now}/></section>
-    <section className="frame section split"><div><SectionHeader title={copy.aboutTitle}/><p>{site.summary}</p><ButtonLink href="/about" secondary>More about me</ButtonLink></div><Resume/></section>
+    <section className="frame section split profile"><Image unoptimized src="/photo.webp" width={720} height={720} alt="Rahul Muttukuru"/><div><SectionHeader title={copy.aboutTitle}/><p>{site.summary}</p><ButtonLink href="/about" secondary>More about me</ButtonLink><Resume/></div></section>
     <section className="frame section"><SectionHeader title="FAQ"/><Accordion items={faq}/></section>
-    <section className="frame section cta"><SectionHeader title={copy.contactTitle}/><ButtonLink href="/contact">Get in touch</ButtonLink></section>
+    <section className="closing"><a href={"mailto:"+site.email}>{site.email} ↗</a><ButtonLink href="/contact">Get in touch</ButtonLink><div aria-hidden="true">Rahul</div></section>
   </>
 }

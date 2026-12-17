@@ -22,6 +22,10 @@ try {
       assert.equal(await page.locator('a[href^="tel:"]').count(),0,route+" contains a phone link")
       assert.doesNotMatch(await page.locator("body").innerText(),/(?:^|\D)(?:\+91[ -]?)?[6-9]\d{9}(?!\d)/,route+" contains a phone number")
       assert.equal(await page.evaluate(()=>[...document.querySelectorAll(".page-heading > *,.marquee div,.hero-name > span,.reel-track li,[data-arrived]")].every(el=>getComputedStyle(el).animationName==="none")),true,route+" honors reduced motion")
+      if(route==="/"){
+        await page.locator(".portrait img").evaluate(img=>img.decode())
+        assert.ok(await page.locator(".intro a").isVisible())
+      }
       if(route.startsWith("/works/")){
         const screens=page.locator("article.page > .project-art img")
         assert.equal(await screens.count(),2)
@@ -81,9 +85,9 @@ try {
   await palette.getByRole("link",{name:"YourURL"}).click()
   await page.waitForURL("**/works/yoururl")
   await page.getByRole("button",{name:"Toggle color theme"}).click()
-  assert.equal(await page.locator("html").getAttribute("data-theme"),"light")
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"dark")
   await page.reload()
-  assert.equal(await page.locator("html").getAttribute("data-theme"),"light")
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"dark")
   await page.goto(base+"/contact")
   await page.getByRole("button",{name:"Copy email"}).click()
   await page.getByText("Email copied.").waitFor()

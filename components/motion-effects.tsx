@@ -31,14 +31,11 @@ export default function MotionEffects() {
         gsap.registerPlugin(ScrollTrigger)
         const media=gsap.matchMedia()
         media.add("(prefers-reduced-motion: no-preference)",()=>{
-          const sculpture=document.querySelector(".sculpture")
-          if(sculpture){
-            gsap.fromTo(sculpture,{rotationY:-95,rotationX:-40,scale:.72},
-              {rotationY:0,rotationX:-22,scale:1,duration:1.9,ease:"power3.out"})
-            gsap.to(".sculpture i",{
-              rotationZ:145,stagger:.035,ease:"none",
-              scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.55}
-            })
+          if(document.querySelector(".portrait")){
+            const hero=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}})
+            hero.to(".portrait",{yPercent:13,scale:1.09,ease:"none"},0)
+              .to(".hero-name",{yPercent:-28,ease:"none"},0)
+            gsap.from(".statement h2 span",{opacity:.14,scrollTrigger:{trigger:".statement",start:"top 85%",end:"center 50%",scrub:.4}})
           }
           for(const art of document.querySelectorAll(".project-feature .project-art, article.page > .project-art")){
             gsap.fromTo(art,{transformPerspective:1100,rotationX:16,rotationY:-7,scale:.9},
