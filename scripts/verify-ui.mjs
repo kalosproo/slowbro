@@ -49,7 +49,8 @@ try {
   await page.waitForSelector('[data-sound][aria-pressed=true]')
   await sound.click()
   assert.equal(await sound.getAttribute("aria-pressed"),"false")
-  assert.deepEqual(await page.locator(".project-feature h3").allTextContents(),["U.Do","Trailmark","Loggy Gig / GigTrack"])
+  assert.equal(await page.locator(".project-feature").count(),slugs.length)
+  assert.deepEqual((await page.locator(".project-feature h3").allTextContents()).slice(0,3),["U.Do","Trailmark","Loggy Gig / GigTrack"])
   assert.equal(await page.locator(".hero-name > span").first().evaluate(el=>getComputedStyle(el).animationName),"hero-type")
   assert.equal(await page.locator(".hero").evaluate(el=>el.getBoundingClientRect().bottom >= innerHeight - 1),true)
   await page.getByRole("link",{name:"View work",exact:true}).click()
@@ -58,6 +59,22 @@ try {
   await feature.scrollIntoViewIfNeeded()
   await page.waitForFunction(()=>document.querySelector(".project-feature")?.hasAttribute("data-arrived"))
   assert.equal(await feature.locator(".feature-preview").evaluate(el=>getComputedStyle(el).animationName),"feature-reveal")
+  for(const width of [360,1440]){
+    await page.setViewportSize({width,height:width===360?800:900})
+    await page.waitForTimeout(150)
+    for(const i of [...slugs.keys(),8,3,0]){
+      await page.locator(".project-features").evaluate((grid,i)=>{
+        const card=grid.firstElementChild
+        const step=card.offsetHeight+parseFloat(getComputedStyle(grid).rowGap)
+        window.scrollBy(0,grid.getBoundingClientRect().top+i*step-parseFloat(getComputedStyle(card).top))
+      },i)
+      await page.locator('[aria-label="Project '+(i+1)+' of '+slugs.length+'"]').waitFor({timeout:3000})
+      const card=page.locator(".project-feature").nth(i)
+      assert.equal(await card.evaluate(el=>getComputedStyle(el).position),"sticky")
+      await card.locator("img").evaluateAll(images=>Promise.all(images.map(image=>image.decode())))
+    }
+  }
+  await page.setViewportSize({width:360,height:800})
   const track=page.locator("#reel-track")
   await page.getByRole("button",{name:"Scroll previews right"}).click()
   await page.waitForFunction(()=>document.getElementById("reel-track").scrollLeft>0)

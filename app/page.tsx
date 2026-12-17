@@ -1,7 +1,8 @@
+import ProjectStack from "@/components/project-stack"
 import Image from "next/image"
 import {Accordion, ButtonLink, ProjectFeature, Resume, Rows, SectionHeader} from "@/components/ui"
 import {TechMarquee,WorkRail} from "@/components/work-rail"
-import {copy, faq, now, process, selectedWork, services, site} from "@/content/site"
+import {copy, faq, now, process, projects, services, site} from "@/content/site"
 
 export default function Home() {
   return <>
@@ -29,9 +30,9 @@ export default function Home() {
       <div>{["Next.js","React","TypeScript","Firebase","MongoDB","Vercel"].map(skill=><span key={skill}>{skill}</span>)}</div>
     </section>
     <section className="frame section showcase" id="selected-work" tabIndex={-1}>
-      <SectionHeader title={copy.workTitle} label="Portfolio"/>
-      <div className="project-features">{selectedWork.map(project=><ProjectFeature key={project.slug} project={project}/>)}</div>
-      <ButtonLink href="/works" secondary>All projects</ButtonLink>
+      <ProjectStack total={projects.length}>
+      <div className="project-features">{projects.map(project=><ProjectFeature key={project.slug} project={project}/>)}</div>
+      </ProjectStack>
     </section>
     <WorkRail/>
     <TechMarquee/>
