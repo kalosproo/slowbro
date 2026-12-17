@@ -44,8 +44,8 @@ export default function MotionEffects() {
             gsap.fromTo(art,{transformPerspective:1100,rotationX:16,rotationY:-7,scale:.9},
               {rotationX:0,rotationY:0,scale:1,ease:"none",scrollTrigger:{trigger:art.parentElement,start:"top bottom",end:"top 20%",scrub:.4}})
             gsap.timeline({scrollTrigger:{trigger:art,start:"top 98%",end:"center 52%",scrub:.45}})
-              .fromTo(art.querySelector(".art-trace"),{strokeDashoffset:1},{strokeDashoffset:0,ease:"none"},0)
-              .fromTo(art.querySelector("svg"),{scale:.78,rotation:-6},{scale:1,rotation:0,ease:"power2.out"},0)
+              .fromTo(art.querySelector(".laptop"),{rotationX:-34,rotationY:16,yPercent:9},{rotationX:0,rotationY:-4,yPercent:0,ease:"power2.out"},0)
+              .fromTo(art.querySelector(".phone"),{rotationY:-32,rotationZ:9,yPercent:48},{rotationY:-9,rotationZ:3,yPercent:0,ease:"power2.out"},.09)
           }
         })
         clearTimelines=()=>media.revert()

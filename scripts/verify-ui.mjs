@@ -22,6 +22,12 @@ try {
       assert.equal(await page.locator('a[href^="tel:"]').count(),0,route+" contains a phone link")
       assert.doesNotMatch(await page.locator("body").innerText(),/(?:^|\D)(?:\+91[ -]?)?[6-9]\d{9}(?!\d)/,route+" contains a phone number")
       assert.equal(await page.evaluate(()=>[...document.querySelectorAll(".page-heading > *,.marquee div,.hero-name > span,.reel-track li,[data-arrived]")].every(el=>getComputedStyle(el).animationName==="none")),true,route+" honors reduced motion")
+      if(route.startsWith("/works/")){
+        const screens=page.locator("article.page > .project-art img")
+        assert.equal(await screens.count(),2)
+        await screens.evaluateAll(images=>Promise.all(images.map(image=>image.decode())))
+        assert.deepEqual(await screens.evaluateAll(images=>images.map(image=>image.naturalWidth)),[1280,390])
+      }
       await page.keyboard.press("Tab")
       assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#main",route+" skip link")
       await page.keyboard.press("Enter")
