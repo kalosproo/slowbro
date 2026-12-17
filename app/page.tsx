@@ -1,3 +1,4 @@
+import PortraitIntro from "@/components/portrait-intro"
 import ProjectStack from "@/components/project-stack"
 import Image from "next/image"
 import {Accordion, ButtonLink, ProjectFeature, Resume, Rows, SectionHeader} from "@/components/ui"
@@ -6,6 +7,7 @@ import {copy, faq, now, process, projects, services, site} from "@/content/site"
 
 export default function Home() {
   return <>
+    <PortraitIntro/>
     <section className="hero">
       <div className="poster">
         <h1 className="hero-name" aria-label={site.name}><span>Rahul</span></h1>

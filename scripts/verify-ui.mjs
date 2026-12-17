@@ -23,6 +23,7 @@ try {
       assert.doesNotMatch(await page.locator("body").innerText(),/(?:^|\D)(?:\+91[ -]?)?[6-9]\d{9}(?!\d)/,route+" contains a phone number")
       assert.equal(await page.evaluate(()=>[...document.querySelectorAll(".page-heading > *,.marquee div,.hero-name > span,.reel-track li,[data-arrived]")].every(el=>getComputedStyle(el).animationName==="none")),true,route+" honors reduced motion")
       if(route==="/"){
+        assert.equal(await page.locator(".portrait-intro").isVisible(),false)
         await page.locator(".portrait img").evaluate(img=>img.decode())
         assert.ok(await page.locator(".intro a").isVisible())
       }
@@ -44,6 +45,9 @@ try {
   }
   const page=await browser.newPage({viewport:{width:360,height:800},permissions:["clipboard-read","clipboard-write"]})
   await page.goto(base)
+  await page.locator(".intro-digits b").filter({hasText:/^100$/}).waitFor()
+  await page.locator(".portrait-intro").waitFor({state:"hidden"})
+  assert.ok(await page.locator(".portrait img").isVisible())
   const sound=page.getByRole("button",{name:"Sound effects"})
   await sound.click()
   await page.waitForSelector('[data-sound][aria-pressed=true]')

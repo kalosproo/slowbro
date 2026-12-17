@@ -17,7 +17,15 @@ export const viewport: Viewport = {themeColor:"#f4f2ee"}
 
 export default function Layout({children}: {children:React.ReactNode}) {
   const person = {"@context":"https://schema.org","@type":"Person",name:site.name,url:site.url,email:site.email,sameAs:[site.github,site.linkedin,site.instagram],jobTitle:site.role}
-  return <html lang="en">
+  return <html lang="en" suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{__html:`
+      if(location.pathname==='/' && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+         performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+        const root=document.documentElement
+        root.dataset.opening='count'
+        setTimeout(()=>delete root.dataset.opening,5000)
+      }
+    `}}/></head>
     <body className={inter.variable+" "+anton.variable+" "+mono.variable}><a href="#main" className="skip">Skip to content</a><Header/><MotionEffects/>
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="frame footer"><Link href="/" className="brand" aria-label="RM. home">RM<span>.</span></Link><p>Bujji · {site.footer}</p><Link href="/privacy">Privacy</Link></footer>
