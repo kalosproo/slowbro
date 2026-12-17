@@ -33,6 +33,7 @@ export function WorkRail(){
         </Link>
       </li>)}
     </ul>
+    <div className="reel-meter" aria-hidden="true"/>
   </section>
 }
 

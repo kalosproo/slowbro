@@ -26,7 +26,30 @@ h3 {font-size:clamp(1.7rem,3.5vw,3rem)}
 .muted {color:var(--muted)}
 .skip {position:fixed;top:.5rem;left:.5rem;transform:translateY(-200%);padding:12px;background:var(--bg);z-index:30}
 .skip:focus {transform:none}
-.progress {position:fixed;inset:0 0 auto;height:2px;background:var(--accent);transform:scaleX(var(--scroll-progress,0));transform-origin:left;z-index:12;pointer-events:none}
+.progress {position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#bc390c,#f38b32);border-radius:0 4px 4px 0;transform:scaleX(var(--scroll-progress,0));transform-origin:left;z-index:12;pointer-events:none}
+@media (forced-colors:none) {
+  html,dialog,textarea {scrollbar-width:thin;scrollbar-color:#c65a26 transparent}
+  @supports selector(::-webkit-scrollbar) {
+    html,dialog,textarea {scrollbar-width:auto;scrollbar-color:auto}
+    ::-webkit-scrollbar {width:10px;height:10px}
+    ::-webkit-scrollbar-track,::-webkit-scrollbar-corner {background:transparent}
+    ::-webkit-scrollbar-thumb {
+      border:3px solid transparent;border-radius:20px;
+      background:linear-gradient(#ef8736,#bc390c) padding-box
+    }
+    ::-webkit-scrollbar-thumb:hover {border-width:2px;background:var(--accent);background-clip:padding-box}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:scroll()) and (timeline-scope:--previews) {
+    .work-reel {timeline-scope:--previews}
+    .work-reel .reel-track {scroll-timeline:--previews inline;scrollbar-width:none}
+    .reel-meter {margin:0 var(--gutter);height:3px;border-radius:3px;background:#f0e5d9}
+    .reel-meter::before {content:"";display:block;height:100%;width:20%;border-radius:inherit;background:var(--accent);
+      animation:reel-position linear both;animation-timeline:--previews}
+    @keyframes reel-position {from{transform:translateX(0)}to{transform:translateX(400%)}}
+  }
+  }
+}
 .top {border-bottom:1px solid var(--line)}
 .nav,.footer,.resume {display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .nav {min-height:74px}
