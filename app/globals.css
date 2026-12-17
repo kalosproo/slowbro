@@ -412,3 +412,50 @@ html {scroll-padding-top:75px}
   [data-opening="reveal"] .intro-medallion::before {animation:intro-away .24s ease both}
   @keyframes intro-away {to{opacity:0}}
 }
+
+/* Keep the line boxes still while the ink moves. */
+:is(.hero-name,.signature) i {display:inline-block;font-style:normal}
+.signature,.hero-name {white-space:nowrap}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  :is(.hero-name,.signature) i {
+    --lift:0;
+    translate:0 calc(-.063em * var(--lift));
+    color:color-mix(in srgb,currentColor,#9c3107 calc(100% * var(--lift)));
+    transition:translate .42s cubic-bezier(.2,.85,.25,1.35),color .32s ease,text-shadow .35s ease
+  }
+  .hero-name i {
+    color:color-mix(in srgb,white,#301608 calc(100% * var(--lift)));
+    text-shadow:0 calc(.023em * var(--lift)) 0 rgb(255 235 205 / var(--lift))
+  }
+  :is(.hero-name,.signature)[data-ink] i {transition-duration:.19s}
+  :is(.page-heading h1,.section-heading h2,.statement h2,.prose h2,.stack-bar h2){
+    padding-bottom:.16em;
+    margin-bottom:-.16em;
+    --ink-x:-200%;
+    --ink-y:50%;
+    background:radial-gradient(ellipse 2.5em 1.6em at var(--ink-x) var(--ink-y),#df5914,#a83104 36%,var(--paper) 88%);
+    background-clip:text;
+    transition:color .42s ease
+  }
+  .page-heading h1 {margin-bottom:calc(1.2rem - .16em)}
+  :is(.page-heading h1,.section-heading h2,.statement h2,.prose h2,.stack-bar h2)[data-ink] {color:transparent;transition-duration:.18s}
+  .project h3,.feature-notes h3,.rows dt,.accordion summary,.brand span,.button > span[aria-hidden],.intro strong {
+    transition:color .32s ease,translate .48s var(--ease),background-size .5s var(--ease)
+  }
+  :is(.project,.project-feature):is(:hover,:focus-within) h3,
+  .rows>div:hover dt,.accordion summary:is(:hover,:focus-visible) {color:var(--accent);translate:.12em 0}
+  .brand:is(:hover,:focus-visible) span {translate:0 -.24em}
+  .button:is(:hover,:focus-visible) > span[aria-hidden] {translate:3px -3px}
+  .intro strong {background:linear-gradient(#ffdec0 0 0) left bottom / 0 36% no-repeat}
+  .intro p:hover strong {background-size:100% 36%}
+  .intro p:hover strong+strong {transition-delay:.12s}
+  :is(.desktop-nav a,.footer a:not(.brand),.stack-bar a,.closing>a:first-child,.rows dd a,.reel-item p){
+    background:linear-gradient(currentColor 0 0) right 85% / 0 2px no-repeat;
+    transition:background-size .42s var(--ease),color .25s ease
+  }
+  :is(.desktop-nav a,.footer a:not(.brand),.stack-bar a,.closing>a:first-child,.rows dd a):is(:hover,:focus-visible),
+  .reel-item:is(:hover,:focus-visible) p {background-position:left 85%;background-size:100% 2px;color:var(--accent)}
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  :is(.rows a,.desktop-nav a,.accordion summary,.project h3,.brand):active {color:var(--accent)}
+}

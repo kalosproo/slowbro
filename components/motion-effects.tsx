@@ -2,9 +2,71 @@
 import {useEffect} from "react"
 import {usePathname} from "next/navigation"
 
+function attachTypeMotion(){
+  const enabled=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)")
+  const selector=".hero-name,.signature,.page-heading h1,.section-heading h2,.statement h2,.prose h2,.stack-bar h2"
+  let active:HTMLElement|null=null
+  let letters:HTMLElement[]=[]
+  let frame=0
+  let x=0,y=0
+
+  function reset(){
+    cancelAnimationFrame(frame)
+    frame=0
+    active?.removeAttribute("data-ink")
+    for(const letter of letters) letter.style.removeProperty("--lift")
+    active=null
+    letters=[]
+  }
+  function paint(){
+    frame=0
+    if(!active) return
+    const box=active.getBoundingClientRect()
+    const px=x-box.left
+    const py=y-box.top
+    if(px<0 || py<0 || px>box.width || py>box.height){reset();return}
+    if(letters.length){
+      const positions=letters.map(letter=>{
+        const rect=letter.getBoundingClientRect()
+        return (x-rect.left-rect.width/2)/rect.width
+      })
+      letters.forEach((letter,i)=>{
+        const lift=Math.exp(-1.4*positions[i]**2)
+        letter.style.setProperty("--lift",lift.toFixed(3))
+      })
+    }else{
+      active.style.setProperty("--ink-x",px+"px")
+      active.style.setProperty("--ink-y",py+"px")
+    }
+    active.setAttribute("data-ink","")
+  }
+  function move(event:PointerEvent){
+    if(!enabled.matches || event.pointerType==="touch") return
+    const next=event.target instanceof Element?event.target.closest<HTMLElement>(selector):null
+    if(next!==active){
+      reset()
+      active=next
+      if(next) letters=Array.from(next.querySelectorAll("i"))
+    }
+    if(!active) return
+    x=event.clientX
+    y=event.clientY
+    if(!frame) frame=requestAnimationFrame(paint)
+  }
+  const controller=new AbortController()
+  const options={signal:controller.signal,passive:true}
+  window.addEventListener("pointermove",move,options)
+  document.documentElement.addEventListener("pointerleave",reset,options)
+  window.addEventListener("blur",reset,options)
+  window.addEventListener("scroll",reset,options)
+  enabled.addEventListener("change",reset,options)
+  return ()=>{controller.abort();reset()}
+}
+
 export default function MotionEffects() {
   const path=usePathname()
   useEffect(()=>{
+    const detachTypeMotion=attachTypeMotion()
     const preference=matchMedia("(prefers-reduced-motion: reduce)")
     const marquee=document.querySelector<HTMLElement>(".marquee")
     const visibility=new IntersectionObserver(([entry])=>{
@@ -82,6 +144,7 @@ export default function MotionEffects() {
     const changed=()=>void setup()
     preference.addEventListener("change",changed)
     return ()=>{
+      detachTypeMotion()
       active=false
       clearTimelines()
       generation++

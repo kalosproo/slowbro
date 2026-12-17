@@ -5,12 +5,16 @@ import {Accordion, ButtonLink, ProjectFeature, Resume, Rows, SectionHeader} from
 import {TechMarquee,WorkRail} from "@/components/work-rail"
 import {copy, faq, now, process, projects, services, site} from "@/content/site"
 
+function Signature(){
+  return <>{"Rahul".split("").map((letter,index)=><i key={index}>{letter}</i>)}</>
+}
+
 export default function Home() {
   return <>
     <PortraitIntro/>
     <section className="hero">
       <div className="poster">
-        <h1 className="hero-name" aria-label={site.name}><span>Rahul</span></h1>
+        <h1 className="hero-name" aria-label={site.name}><span><Signature/></span></h1>
         <div className="portrait"><Image priority unoptimized src="/rahul.webp" width={1254} height={1254} alt="Illustration of Rahul Muttukuru"/></div>
         <div className="poster-links">
           <p>{site.role}</p>
@@ -43,6 +47,6 @@ export default function Home() {
     <section className="frame section"><SectionHeader title="Now" label="Bujji"/><Rows items={now}/></section>
     <section className="frame section split profile"><Image unoptimized src="/photo.webp" width={720} height={720} alt="Rahul Muttukuru"/><div><SectionHeader title={copy.aboutTitle}/><p>{site.summary}</p><ButtonLink href="/about" secondary>More about me</ButtonLink><Resume/></div></section>
     <section className="frame section"><SectionHeader title="FAQ"/><Accordion items={faq}/></section>
-    <section className="closing"><a href={"mailto:"+site.email}>{site.email} ↗</a><ButtonLink href="/contact">Get in touch</ButtonLink><div aria-hidden="true">Rahul</div></section>
+    <section className="closing"><a href={"mailto:"+site.email}>{site.email} ↗</a><ButtonLink href="/contact">Get in touch</ButtonLink><div className="signature" aria-hidden="true"><Signature/></div></section>
   </>
 }
