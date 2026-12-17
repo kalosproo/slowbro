@@ -1,6 +1,6 @@
 # Rahul Muttukuru Portfolio
 
-Next.js App Router portfolio with six MDX case studies and a résumé generated from the same typed content.
+Next.js App Router portfolio with 13 MDX case studies and a résumé generated from the same typed content.
 
 ## Local setup
 

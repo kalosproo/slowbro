@@ -3,6 +3,7 @@
 import Link from "next/link"
 import {useRef,useState} from "react"
 import {projects} from "@/content/site"
+import {ProjectArt} from "./project-art"
 
 export function WorkRail(){
   const rail=useRef<HTMLUListElement>(null)
@@ -27,7 +28,7 @@ export function WorkRail(){
     <ul id="reel-track" className="reel-track" ref={rail}>
       {projects.map(project=><li key={project.slug}>
         <Link href={"/works/"+project.slug} prefetch={false} className={"reel-item "+project.slug}>
-          <div className="reel-visual" aria-hidden="true"><i/><i/><i/><strong>{project.name}</strong></div>
+          <ProjectArt slug={project.slug}/>
           <p>{project.name}<span aria-hidden="true">↗</span></p>
         </Link>
       </li>)}

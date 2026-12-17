@@ -10,7 +10,7 @@ export default function Home() {
       <h1><span className="hero-name"><span>Rahul</span></span><em className="hero-name"><span>Muttukuru<b>.</b></span></em></h1>
       <div className="hero-base"><div><p className="tagline">{site.tagline}</p><p className="eyebrow">{site.location}</p></div><div className="actions"><a className="button" href="#selected-work">View work <span aria-hidden="true">↓</span></a><ButtonLink href="/contact" secondary>Hire me</ButtonLink></div></div>
     </section>
-    <section className="frame section showcase" id="selected-work" tabIndex={-1}><SectionHeader title={copy.workTitle} label="Portfolio"/><div className="project-features">{projects.slice(0,3).map(project=><ProjectFeature key={project.slug} project={project}/>)}</div><ButtonLink href="/works" secondary>All projects</ButtonLink></section>
+    <section className="frame section showcase" id="selected-work" tabIndex={-1}><SectionHeader title={copy.workTitle} label="Portfolio"/><div className="project-features">{projects.filter(project=>["finvace","my-trip-bud","chesli"].includes(project.slug)).map(project=><ProjectFeature key={project.slug} project={project}/>)}</div><ButtonLink href="/works" secondary>All projects</ButtonLink></section>
     <WorkRail/>
     <TechMarquee/>
     <section className="frame section"><SectionHeader title="What I do"/><Rows items={services}/></section>

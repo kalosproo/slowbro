@@ -23,6 +23,23 @@ export default function MotionEffects() {
       if(element.getBoundingClientRect().top >= innerHeight) entrances.observe(element)
     }
     let stop=()=>{}
+    let clearTimelines=()=>{}
+    let active=true
+    if(document.querySelector(".project-art")){
+      void Promise.all([import("gsap"),import("gsap/ScrollTrigger")]).then(([{gsap},{ScrollTrigger}])=>{
+        if(!active) return
+        gsap.registerPlugin(ScrollTrigger)
+        const media=gsap.matchMedia()
+        media.add("(prefers-reduced-motion: no-preference)",()=>{
+          for(const art of document.querySelectorAll(".project-feature .project-art, article.page > .project-art")){
+            gsap.timeline({scrollTrigger:{trigger:art,start:"top 98%",end:"center 52%",scrub:.45}})
+              .fromTo(art.querySelector(".art-trace"),{strokeDashoffset:1},{strokeDashoffset:0,ease:"none"},0)
+              .fromTo(art.querySelector("svg"),{scale:.78,rotation:-6},{scale:1,rotation:0,ease:"power2.out"},0)
+          }
+        })
+        clearTimelines=()=>media.revert()
+      })
+    }
     let generation=0
     async function setup(){
       stop()
@@ -57,6 +74,8 @@ export default function MotionEffects() {
     const changed=()=>void setup()
     preference.addEventListener("change",changed)
     return ()=>{
+      active=false
+      clearTimelines()
       generation++
       stop()
       visibility.disconnect()

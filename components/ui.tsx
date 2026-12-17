@@ -1,4 +1,5 @@
 import Link from "next/link"
+import {ProjectArt} from "./project-art"
 import {copy, projects} from "@/content/site"
 
 export function ButtonLink({href, children, secondary=false}: {href:string,children:React.ReactNode,secondary?:boolean}) {
@@ -23,9 +24,7 @@ export function Accordion({items}: {items:readonly (readonly string[])[]}) {
 
 export function ProjectCard({project}: {project:typeof projects[number]}) {
   return <Link href={'/works/'+project.slug} prefetch={false} className="project">
-    <div className={'art '+project.slug} aria-hidden="true">
-      <div className="art-window"><div className="art-bar"><i/><i/><i/></div><span>{project.name}</span><div className="art-lines"><i/><i/><i/><i/><i/><i/><i/></div></div>
-    </div>
+    <ProjectArt slug={project.slug}/>
     <div className="project-info"><div><p className="eyebrow">{project.category}</p><h3>{project.name}</h3></div><span aria-hidden="true">↗</span></div>
     <p className="muted">{project.description}</p>
   </Link>
@@ -34,13 +33,7 @@ export function ProjectCard({project}: {project:typeof projects[number]}) {
 export function ProjectFeature({project}: {project:typeof projects[number]}) {
   return <article className={"project-feature "+project.slug}>
     <Link className="feature-preview" href={"/works/"+project.slug} prefetch={false} aria-label={project.name+" case study"}>
-      <div className="feature-art" aria-hidden="true">
-        <div className="feature-window">
-          <div className="art-bar"><i/><i/><i/></div>
-          <strong>{project.name}</strong>
-          <div className="feature-layout"><i/><i/><i/><i/><i/><i/><i/></div>
-        </div>
-      </div>
+      <ProjectArt slug={project.slug}/>
       <span className="feature-arrow" aria-hidden="true">↗</span>
     </Link>
     <div className="feature-notes"><div><p className="eyebrow">{project.category}</p><h3>{project.name}</h3></div><p>{project.description}</p><ButtonLink href={"/works/"+project.slug} secondary>View case study<span className="sr-only"> for {project.name}</span></ButtonLink></div>

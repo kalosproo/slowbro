@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from "react"
 import {usePathname} from "next/navigation"
 import {categories, projects, site, types} from "@/content/site"
 import {ProjectCard} from "./ui"
+import {motion,MotionConfig} from "motion/react"
 
 export function Header() {
   const [menu,setMenu] = useState(false)
@@ -51,7 +52,7 @@ export function Header() {
   </dialog>
   <dialog ref={search} className="command" aria-label="Search portfolio">
     <div className="command-controls"><input type="search" aria-label="Search pages and projects" placeholder="Search pages and projects…" value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>search.current?.close()} aria-label="Close search">×</button></div>
-    <ul>{routes.filter(r=>r.label.toLowerCase().includes(query.trim().toLowerCase())).map(route=><li key={route.href}><Link onClick={()=>search.current?.close()} href={route.href}>{route.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+    <ul>{routes.filter(r=>(r.label+" "+r.href).toLowerCase().includes(query.trim().toLowerCase())).map(route=><li key={route.href}><Link onClick={()=>search.current?.close()} href={route.href}>{route.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
   </dialog></>
 }
 
@@ -59,11 +60,15 @@ export function WorkFilter() {
   const [category,setCategory]=useState<string>("All")
   const [query,setQuery]=useState("")
   const matches=projects.filter(p=>(category==="All" || p.category===category) &&
-    [p.name,p.description,p.category,...p.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
+    [p.slug,p.name,p.description,p.category,...p.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
   return <><div className="filters"><label>Search projects<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, category or stack"/></label>
     <div className="chips" aria-label="Project categories">{["All",...categories].map(item=><button key={item} aria-pressed={item===category} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
     <p className="muted" role="status">{matches.length === 0 ? "No projects match." : matches.length+" "+(matches.length===1 ? "project" : "projects")}</p>
-    <div className="projects">{matches.map(p=><ProjectCard key={p.slug} project={p}/>)}</div></>
+    <MotionConfig reducedMotion="user"><div className="projects">{matches.map(p=>
+      <motion.div key={p.slug} layout="position" transition={{duration:.32,ease:"easeOut"}}>
+        <ProjectCard project={p}/>
+      </motion.div>
+    )}</div></MotionConfig></>
 }
 
 export function CopyEmail() {

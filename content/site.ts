@@ -15,7 +15,7 @@ export const site = {
   nav: [{label:"Work", href:"/works"}, {label:"About", href:"/about"}, {label:"Contact", href:"/contact"}],
 } as const
 
-export const categories = ["Fintech", "Productivity", "Civic-tech", "SaaS", "Mobile"] as const
+export const categories = ["Fintech", "Productivity", "Civic-tech", "SaaS", "Mobile", "Travel", "Games", "Entertainment"] as const
 type Project = {
   slug: string
   name: string
@@ -31,9 +31,58 @@ export const projects: Project[] = [
   {slug:"finvace",name:"Finvace",category:"Fintech",description:"One portfolio for crypto, funds, and stocks, with a trade journal alongside your holdings.",stack:["React","Firebase","CoinGecko","mfapi.in","Twelve Data"],repo:"https://github.com/kalosproo/Finvace",live:"https://finvace.vercel.app",flow:["Market data APIs","Normalized prices","Portfolio + journal"]},
   {slug:"u-do",name:"U.Do",category:"Productivity",description:"Tasks, habits, money and planning in one place. Browse before signing in.",stack:["React","Firebase Auth","Firestore","Cloud Functions"],repo:"https://github.com/kalosproo/u-do",live:"https://u-do-sigma.vercel.app",flow:["React workspace","Firebase Auth","Cloud Functions + Firestore"]},
   {slug:"yoururl",name:"YourURL",category:"SaaS",description:"A URL shortener with accounts, link management, billing and a custom domain.",stack:["Next.js 15","MongoDB","NextAuth v5","Razorpay"],live:"https://yoururl.in",repo:"https://github.com/kalosproo/your-url",flow:["Dashboard or short link","Next.js","MongoDB / NextAuth / Razorpay"]},
-  {slug:"loggy-gig",name:"Loggy Gig",category:"Mobile",description:"Gig earnings tracking for the web and Android.",stack:["React","Firebase","Google Auth","Android WebView"],flow:["Web / Android WebView","React","Firebase"]},
+  {slug:"loggy-gig",name:"Loggy Gig / GigTrack",repo:"https://github.com/kalosproo/Loggy-gig",category:"Mobile",description:"Gig earnings tracking for the web and Android.",stack:["JavaScript","Firebase","Firestore","Google Auth","Android WebView"],flow:["Record earnings","Firestore","Daily and weekly totals"]},
   {slug:"lifeos-graphy",name:"LifeOS Graphy",category:"Productivity",description:"A mood tracker with Google sign-in.",stack:["Next.js","Firebase","Firestore"],live:"https://lifeos-graphy.vercel.app",flow:["Next.js mood tracker","Google sign-in","Firestore"]},
   {slug:"upfix",name:"Upfix / CampusFix",category:"Civic-tech",description:"Report campus issues, assign responsibility, and confirm resolutions.",stack:["Next.js","TypeScript","Tailwind","shadcn/ui","PostgreSQL","Drizzle"],repo:"https://github.com/kalosproo/UpFix",live:"https://upfix.vercel.app",flow:["Student report","Staff assignment and resolution","Confirm or reopen"]},
+  {
+    slug: "my-trip-bud", name: "MyTripBud", category: "Travel",
+    description: "Track savings for a solo trip or a shared goal with friends.",
+    stack: ["Next.js","React","Firebase Authentication","Firestore","Anime.js"],
+    repo: "https://github.com/kalosproo/My-Trip-Bud",
+    flow: ["Choose a trip","Record savings","Review progress"],
+  },
+  {
+    slug: "b-log-tracker", name: "B-log Tracker", category: "Productivity",
+    description: "Clock in and out, then review total working hours by day.",
+    stack: ["HTML","CSS","JavaScript","Firebase Authentication","Firestore"],
+    repo: "https://github.com/kalosproo/B-log-Tracker",
+    flow: ["Check in","Run timer","Group sessions by day"],
+  },
+  {
+    slug: "chesli", name: "Afterboard", category: "Games",
+    description: "Review chess games with Stockfish and practise the moves you missed.",
+    stack: ["Next.js","React","Stockfish","WebAssembly","chess.js"],
+    repo: "https://github.com/kalosproo/chesli",
+    flow: ["Import a game","Analyse in the browser","Practise mistakes"],
+  },
+  {
+    slug: "life-os", name: "Life OS", category: "Productivity",
+    description: "Chart daily emotion ratings and export a monthly view.",
+    stack: ["React","Vite","Firebase","Firestore"],
+    repo: "https://github.com/kalosproo/Life-Os",
+    flow: ["Rate a day","Sync monthly records","Export chart"],
+  },
+  {
+    slug: "trailmark", name: "Trailmark", category: "Productivity",
+    description: "Connect product management skills to evidence, case studies and interview practice.",
+    stack: ["Next.js","Supabase","Motion","Gemini"],
+    repo: "https://github.com/kalosproo/trailmark",
+    flow: ["Collect evidence","Track skills","Publish case studies"],
+  },
+  {
+    slug: "biblibox", name: "Biblibox", category: "Entertainment",
+    description: "Build a personal collection of movies, series and anime.",
+    stack: ["Next.js","Supabase","TMDB"],
+    repo: "https://github.com/kalosproo/biblibox",
+    flow: ["Find a title","Read metadata","Save to collection"],
+  },
+  {
+    slug: "iete-forum-desk", name: "IETE Forum Desk", category: "Civic-tech",
+    description: "Coordinate meetings, attendance, events and follow-ups at SVCE’s IETE Student Forum.",
+    stack: ["HTML","Firebase","Firestore","Google sign-in"],
+    repo: "https://github.com/kalosproo/iete-forum-desk",
+    flow: ["Plan agenda","Record decisions","Assign follow-ups"],
+  },
 ]
 export const services = [
   ["Build","Full-stack web applications with authentication, storage and integrations."],

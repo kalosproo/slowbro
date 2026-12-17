@@ -6,7 +6,7 @@ const base=process.env.PORTFOLIO_PREVIEW ?? "http://127.0.0.1:3000"
 const output=process.env.PORTFOLIO_SCREENSHOTS ?? "test-results/screenshots"
 await mkdir(output,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined})
-const slugs=["finvace","u-do","yoururl","loggy-gig","lifeos-graphy","upfix"]
+const slugs=["finvace","u-do","yoururl","loggy-gig","lifeos-graphy","upfix","my-trip-bud","b-log-tracker","chesli","life-os","trailmark","biblibox","iete-forum-desk"]
 const routes=["/","/works",...slugs.map(slug=>"/works/"+slug),"/about","/contact","/privacy","/missing-route"]
 try {
   for(const width of [360,768,1440]){
@@ -45,7 +45,7 @@ try {
   const track=page.locator("#reel-track")
   await page.getByRole("button",{name:"Scroll previews right"}).click()
   await page.waitForFunction(()=>document.getElementById("reel-track").scrollLeft>0)
-  assert.equal(await track.getByRole("link").count(),6)
+  assert.equal(await track.getByRole("link").count(),slugs.length)
   const services=page.getByRole("heading",{name:"What I do"})
   await services.scrollIntoViewIfNeeded()
   await services.locator("..").waitFor()
@@ -55,6 +55,10 @@ try {
   await page.getByRole("button",{name:"Menu",exact:true}).click()
   await page.getByRole("dialog",{name:"Navigation"}).getByRole("link",{name:"Work"}).click()
   await page.waitForURL("**/works")
+  assert.equal(await page.locator(".project").count(),slugs.length)
+  await page.getByRole("searchbox",{name:"Search projects"}).fill("chesli")
+  assert.match(await page.locator(".project h3").innerText(),/Afterboard/)
+  await page.getByRole("searchbox",{name:"Search projects"}).clear()
   await page.getByRole("button",{name:"Fintech",exact:true}).click()
   assert.equal(await page.locator(".project").count(),1)
   await page.getByRole("searchbox",{name:"Search projects"}).fill("missing")
@@ -81,5 +85,5 @@ try {
   assert.equal(invalid.status(),400)
   const trap=await page.request.post(base+"/api/hire",{data:{name:"QA Check",email:"qa@example.com",type:"Job",message:"Local QA test message.",website:"bot"}})
   assert.equal(trap.status(),200)
-  console.log("Verified 36 route screenshots, reduced motion, hero entrance, project rail, scroll reveal, marquee pause, keyboard skip links, navigation, filters, palette, theme, copy, PDF, OG image, and form rejection.")
+  console.log("Verified",routes.length*3,"route screenshots and interaction checks.")
 } finally {await browser.close()}

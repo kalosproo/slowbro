@@ -4,6 +4,7 @@ import {compileMDX} from "next-mdx-remote/rsc"
 import {notFound} from "next/navigation"
 import {projects} from "@/content/site"
 import {ButtonLink} from "@/components/ui"
+import {ProjectArt} from "@/components/project-art"
 import {metadataFor} from "@/lib/metadata"
 
 type Props={params:Promise<{slug:string}>}
@@ -25,6 +26,7 @@ export default async function CaseStudy({params}:Props){
   const {content}=await compileMDX({source,options:{parseFrontmatter:true}})
   return <article className="frame page">
     <header className="page-heading"><p className="eyebrow">{project.category}</p><h1>{project.name}</h1><p>{project.description}</p></header>
+    <ProjectArt slug={project.slug}/>
     <p className="stack">{project.stack.join(" · ")}</p>
     <div className="actions">{project.live && <ButtonLink href={project.live}>Live site</ButtonLink>}{project.repo && <ButtonLink href={project.repo} secondary>GitHub</ButtonLink>}</div>
     <div className="prose">{content}

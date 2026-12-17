@@ -17,7 +17,7 @@ export async function GET(){
   pdf.moveDown().font("Times-Bold").fontSize(16).text("Education")
   pdf.font("Helvetica").fontSize(10).text(site.education)
   pdf.moveDown().font("Times-Bold").fontSize(16).text("Selected projects")
-  for(const project of projects) pdf.font("Helvetica").fontSize(10).text(project.name+" · "+project.description,{paragraphGap:3})
+  for(const project of projects.slice(0,6)) pdf.font("Helvetica").fontSize(10).text(project.name+" · "+project.description,{paragraphGap:3})
   pdf.moveDown().font("Times-Bold").fontSize(16).text("Leadership and achievements")
   for(const [,milestone] of milestones.slice(1)) pdf.font("Helvetica").fontSize(10).text(milestone,{paragraphGap:3})
   pdf.moveDown().font("Times-Bold").fontSize(16).text("Skills")
