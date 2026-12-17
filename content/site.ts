@@ -27,7 +27,7 @@ type Project = {
   flow: string[]
 }
 
-export const projects: Project[] = [
+const catalog: Project[] = [
   {slug:"finvace",name:"Finvace",category:"Fintech",description:"One portfolio for crypto, funds, and stocks, with a trade journal alongside your holdings.",stack:["React","Firebase","CoinGecko","mfapi.in","Twelve Data"],repo:"https://github.com/kalosproo/Finvace",live:"https://finvace.vercel.app",flow:["Market data APIs","Normalized prices","Portfolio + journal"]},
   {slug:"u-do",name:"U.Do",category:"Productivity",description:"Tasks, habits, money and planning in one place. Browse before signing in.",stack:["React","Firebase Auth","Firestore","Cloud Functions"],repo:"https://github.com/kalosproo/u-do",live:"https://u-do-sigma.vercel.app",flow:["React workspace","Firebase Auth","Cloud Functions + Firestore"]},
   {slug:"yoururl",name:"YourURL",category:"SaaS",description:"A URL shortener with accounts, link management, billing and a custom domain.",stack:["Next.js 15","MongoDB","NextAuth v5","Razorpay"],live:"https://yoururl.in",repo:"https://github.com/kalosproo/your-url",flow:["Dashboard or short link","Next.js","MongoDB / NextAuth / Razorpay"]},
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     flow: ["Check in","Run timer","Group sessions by day"],
   },
   {
-    slug: "chesli", name: "Afterboard", category: "Games",
+    slug: "chesli", name: "Chesli", category: "Games",
     description: "Review chess games with Stockfish and practise the moves you missed.",
     stack: ["Next.js","React","Stockfish","WebAssembly","chess.js"],
     repo: "https://github.com/kalosproo/chesli",
@@ -84,11 +84,16 @@ export const projects: Project[] = [
     flow: ["Plan agenda","Record decisions","Assign follow-ups"],
   },
 ]
-export const selectedWork = ["u-do","trailmark","loggy-gig"].map(slug=>{
-  const project=projects.find(item=>item.slug===slug)
+const featured = ["u-do","trailmark","loggy-gig"]
+const ordered = featured.map(slug=>{
+  const project=catalog.find(item=>item.slug===slug)
   if(!project) throw new Error("Unknown selected project "+slug)
   return project
 })
+
+export const projects = [...ordered,...catalog.filter(p=>!featured.includes(p.slug))]
+  .map((project,index)=>({...project,number:(index+1)+"/"+catalog.length}))
+export const selectedWork = projects.slice(0,featured.length)
 
 export const services = [
   ["Build","Full-stack web applications with authentication, storage and integrations."],

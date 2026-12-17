@@ -29,7 +29,7 @@ export function WorkRail(){
       {projects.map(project=><li key={project.slug}>
         <Link href={"/works/"+project.slug} prefetch={false} className={"reel-item "+project.slug}>
           <ProjectArt slug={project.slug}/>
-          <p>{project.name}<span aria-hidden="true">↗</span></p>
+          <p><b className="project-number">{project.number}</b>{project.name}<span aria-hidden="true">↗</span></p>
         </Link>
       </li>)}
     </ul>

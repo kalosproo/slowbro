@@ -13,7 +13,7 @@ export function Header() {
   const path = usePathname()
   const search = useRef<HTMLDialogElement>(null)
   const mobile = useRef<HTMLDialogElement>(null)
-  const routes = [...site.nav,...projects.map(p => ({label:p.name,href:"/works/"+p.slug})),{label:"Résumé",href:"/resume.pdf"}]
+  const routes = [...site.nav,...projects.map(p => ({number:p.number,label:p.name,href:"/works/"+p.slug})),{label:"Résumé",href:"/resume.pdf"}]
   function openSearch() {setQuery("");search.current?.showModal()}
   useEffect(() => {
     const keyboard = (event: KeyboardEvent) => {
@@ -37,15 +37,10 @@ export function Header() {
       window.removeEventListener("resize",scroll)
     }
   },[])
-  function toggleTheme() {
-    const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light"
-    document.documentElement.dataset.theme = theme
-    try {localStorage.setItem("theme",theme)} catch {}
-  }
   return <><div className="progress" aria-hidden="true"/><header className="top">
     <div className="frame nav"><Link href="/" className="brand" aria-label="RM. home">Rahul<span>.</span></Link>
     <nav className="desktop-nav" aria-label="Main">{site.nav.map(route => <Link key={route.href} href={route.href} aria-current={path.startsWith(route.href) ? "page" : undefined}>{route.label}</Link>)}</nav>
-    <div className="controls"><SoundToggle/><button onClick={openSearch} aria-label="Open search (Control or Command K)">⌕</button><button onClick={toggleTheme} aria-label="Toggle color theme">◐</button><button className="menu-toggle" aria-expanded={menu} onClick={()=>{mobile.current?.showModal();setMenu(true)}}>Menu</button></div></div>
+    <div className="controls"><SoundToggle/><button onClick={openSearch} aria-label="Open search (Control or Command K)">⌕</button><button className="menu-toggle" aria-expanded={menu} onClick={()=>{mobile.current?.showModal();setMenu(true)}}>Menu</button></div></div>
   </header>
   <dialog ref={mobile} className="mobile-menu" aria-label="Navigation" onClose={()=>setMenu(false)}>
     <button onClick={()=>mobile.current?.close()}>Close ×</button>
@@ -53,7 +48,7 @@ export function Header() {
   </dialog>
   <dialog ref={search} className="command" aria-label="Search portfolio">
     <div className="command-controls"><input type="search" aria-label="Search pages and projects" placeholder="Search pages and projects…" value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>search.current?.close()} aria-label="Close search">×</button></div>
-    <ul>{routes.filter(r=>(r.label+" "+r.href).toLowerCase().includes(query.trim().toLowerCase())).map(route=><li key={route.href}><Link onClick={()=>search.current?.close()} href={route.href}>{route.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+    <ul>{routes.filter(r=>(r.label+" "+r.href).toLowerCase().includes(query.trim().toLowerCase())).map(route=><li key={route.href}><Link onClick={()=>search.current?.close()} href={route.href}>{"number" in route && <b className="project-number" aria-hidden="true">{route.number}</b>}{route.label} <span aria-hidden="true">↗</span></Link></li>)}</ul>
   </dialog></>
 }
 
@@ -64,7 +59,7 @@ export function WorkFilter() {
     [p.slug,p.name,p.description,p.category,...p.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
   return <><div className="filters"><label>Search projects<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, category or stack"/></label>
     <div className="chips" aria-label="Project categories">{["All",...categories].map(item=><button key={item} aria-pressed={item===category} onClick={()=>setCategory(item)}>{item}</button>)}</div></div>
-    <p className="muted" role="status">{matches.length === 0 ? "No projects match." : matches.length+" "+(matches.length===1 ? "project" : "projects")}</p>
+    <p className="muted" role="status">{matches.length === 0 ? "No projects match." : <><b key={matches.length} className="result-count">{matches.length}</b> {matches.length===1 ? "project" : "projects"}</>}</p>
     <MotionConfig reducedMotion="user"><div className="projects">{matches.map(p=>
       <motion.div key={p.slug} layout="position" transition={{duration:.32,ease:"easeOut"}}>
         <ProjectCard project={p}/>
@@ -76,7 +71,7 @@ export function CopyEmail() {
   const [status,setStatus]=useState("")
   useEffect(()=>{if (!status) return;const timer=setTimeout(()=>setStatus(""),3000);return ()=>clearTimeout(timer)},[status])
   return <><button className="button secondary" onClick={async()=>{try{await navigator.clipboard.writeText(site.email);setStatus("Email copied.")}catch{setStatus("Copy unavailable. Select the email address to copy it.")}}}>Copy email</button>
-    <div role="status" className={status ? "toast" : "sr-only"}>{status}</div></>
+    <div role="status" className={status ? "toast" : "sr-only"}>{status==="Email copied." && <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M3 10l5 5 9-10" fill="none" stroke="currentColor" strokeWidth="2" pathLength="1"/></svg>}{status}</div></>
 }
 
 export function HireForm() {

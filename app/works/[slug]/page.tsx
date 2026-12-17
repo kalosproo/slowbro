@@ -25,7 +25,7 @@ export default async function CaseStudy({params}:Props){
   const source=await readFile(join(process.cwd(),"content","case-studies",project.slug+".mdx"),"utf8")
   const {content}=await compileMDX({source,options:{parseFrontmatter:true}})
   return <article className="frame page">
-    <header className="page-heading"><p className="eyebrow">{project.category}</p><h1>{project.name}</h1><p>{project.description}</p></header>
+    <header className="page-heading"><p className="eyebrow"><b className="project-number">{project.number}</b>{project.category}</p><h1>{project.name}</h1><p>{project.description}</p></header>
     <ProjectArt slug={project.slug}/>
     <p className="stack">{project.stack.join(" · ")}</p>
     <div className="actions">{project.live && <ButtonLink href={project.live}>Live site</ButtonLink>}{project.repo && <ButtonLink href={project.repo} secondary>GitHub</ButtonLink>}</div>
@@ -38,6 +38,6 @@ export default async function CaseStudy({params}:Props){
         )}</ol>
       </aside>
     </div>
-    <div className="case-next"><ButtonLink href={"/works/"+next.slug}>Next project · {next.name}</ButtonLink></div>
+    <div className="case-next"><ButtonLink href={"/works/"+next.slug}>Next · {next.number}<span className="sr-only"> {next.name}</span></ButtonLink></div>
   </article>
 }
