@@ -538,3 +538,12 @@ input,select,textarea {border-radius:6px}
   .intro {padding:1.4rem}
   .footer {flex-wrap:wrap}
 }
+
+/* The incoming page is revealed through the ink mask over a still backdrop. */
+::view-transition-old(root),::view-transition-new(root){
+  animation:none;
+  mix-blend-mode:normal;
+}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+::view-transition {pointer-events:none}
