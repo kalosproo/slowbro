@@ -1,6 +1,6 @@
 import {palette} from "@/lib/palette"
 import type {Metadata,Viewport} from "next"
-import Link from "next/link"
+import Link,{RouteInk} from "@/components/ink-link"
 import {Analytics} from "@vercel/analytics/next"
 import {SpeedInsights} from "@vercel/speed-insights/next"
 import localFont from "next/font/local"
@@ -32,7 +32,7 @@ export default function Layout({children}: {children:React.ReactNode}) {
         setTimeout(()=>delete root.dataset.opening,5000)
       }
     `}}/></head>
-    <body className={inter.variable+" "+mono.variable}><a href="#main" className="skip">Skip to content</a><Header/><MotionEffects/>
+    <body className={inter.variable+" "+mono.variable}><a href="#main" className="skip">Skip to content</a><Header/><RouteInk/><MotionEffects/>
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="frame footer"><Link href="/" className="brand" aria-label="RM. home">RM<span>.</span></Link><p>{site.footer}</p><Link href="/privacy">Privacy</Link></footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(person).replace(/</g,"\\u003c")}}/>

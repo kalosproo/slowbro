@@ -15,9 +15,9 @@ function contour(points:Point[]){
   return path+"Z"
 }
 
-function inkFrames(origin:Point,dark:boolean){
+function inkFrames(origin:Point,forward:boolean){
   const reach=Math.hypot(Math.max(origin.x,innerWidth-origin.x),Math.max(origin.y,innerHeight-origin.y))
-  const direction=dark?1:-1
+  const direction=forward?1:-1
   const polar=(center:Point,angle:number,r:number)=>({
     x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r
   })
@@ -36,7 +36,7 @@ function inkFrames(origin:Point,dark:boolean){
       return polar(origin,a,edge(a))
     }))
     for(let i=0;i<8;i++){
-      const a=1.12+i*.296+.055*Math.sin(i+phase)
+      const a=Math.atan2(innerHeight/2-origin.y,innerWidth/2-origin.x)+(i-3.5)*.31+.055*Math.sin(i+phase)
       const life=Math.max(0,Math.sin(Math.PI*(t*2.35-i*.19)))
       const size=Math.min(24,reach*.021)*(1+i%3*.38)*life*Math.sin(Math.PI*t)
       const center=polar(origin,a,edge(a)+size*3.1)
@@ -44,6 +44,21 @@ function inkFrames(origin:Point,dark:boolean){
     }
     return {clipPath:'path("'+path+'")'}
   })
+}
+
+export function canUseInk(){
+  return typeof document.startViewTransition==="function" &&
+    CSS.supports("clip-path",'path("M0 0L1 1Z")') &&
+    !matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches
+}
+
+export function revealInk(transition:ViewTransition,origin:Point,forward:boolean,duration:number){
+  transition.ready.then(()=>{
+    document.documentElement.animate(inkFrames(origin,forward),{
+      duration,easing:"cubic-bezier(.38,.04,.16,1)",
+      pseudoElement:"::view-transition-new(root)",fill:"backwards"
+    })
+  }).catch(()=>transition.skipTransition())
 }
 
 export function switchTheme(button:HTMLButtonElement){
@@ -57,8 +72,7 @@ export function switchTheme(button:HTMLButtonElement){
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?palette.obsidian:palette.ivory)
     try{localStorage.setItem("portfolio-scheme",root.dataset.theme)}catch{}
   }
-  if(!document.startViewTransition || !CSS.supports("clip-path",'path("M0 0L1 1Z")') ||
-    matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches){
+  if(!canUseInk()){
     apply()
     return
   }
@@ -68,12 +82,6 @@ export function switchTheme(button:HTMLButtonElement){
     if(active===transition) apply()
   })
   active=transition
-  transition.ready.then(()=>{
-    if(active!==transition) return
-    root.animate(inkFrames(origin,dark),{
-      duration:960,easing:"cubic-bezier(.38,.04,.16,1)",
-      pseudoElement:"::view-transition-new(root)",fill:"backwards"
-    })
-  }).catch(()=>transition.skipTransition())
+  revealInk(transition,origin,dark,960)
   transition.finished.finally(()=>{if(active===transition) active=undefined})
 }

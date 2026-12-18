@@ -1,5 +1,5 @@
 import {Lettering} from "@/components/lettering"
-import Link from "next/link"
+import Link from "@/components/ink-link"
 import {ProjectArt} from "./project-art"
 import {copy, projects} from "@/content/site"
 

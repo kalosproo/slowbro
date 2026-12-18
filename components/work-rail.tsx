@@ -2,7 +2,7 @@
 import {Lettering} from "@/components/lettering"
 
 
-import Link from "next/link"
+import Link from "@/components/ink-link"
 import {useRef,useState} from "react"
 import {projects} from "@/content/site"
 import {ProjectArt} from "./project-art"

@@ -1,3 +1,4 @@
+import Link from "@/components/ink-link"
 import {Lettering} from "@/components/lettering"
 import PortraitIntro from "@/components/portrait-intro"
 import ProjectStack from "@/components/project-stack"
@@ -20,7 +21,7 @@ export default function Home() {
         <div className="poster-links">
           <p>{site.role}</p>
           <a href="#selected-work">View work <b aria-hidden="true">↗</b></a>
-          <a href="/contact">Get in touch</a>
+          <Link href="/contact">Get in touch</Link>
         </div>
       </div>
       <aside className="intro">

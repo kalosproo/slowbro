@@ -1,6 +1,6 @@
 "use client"
 import {switchTheme} from "./ink-transition"
-import Link from "next/link"
+import Link from "@/components/ink-link"
 import {useEffect, useRef, useState} from "react"
 import {usePathname} from "next/navigation"
 import {categories, projects, site, types} from "@/content/site"

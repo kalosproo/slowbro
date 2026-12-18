@@ -547,3 +547,8 @@ input,select,textarea {border-radius:6px}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
 ::view-transition {pointer-events:none}
+
+/* Avoid doubling the ink reveal with the fallback page entrance. */
+.page-enter[data-ink-entered],.page-enter[data-ink-entered] .page-heading > :is(.eyebrow,h1) {animation:none}
+[data-route-ink]::view-transition-old(root) {animation:ink-depth .68s ease both}
+@keyframes ink-depth {to {filter:brightness(.78);transform:scale(.985)}}

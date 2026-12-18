@@ -108,13 +108,17 @@ try {
   const palette=page.getByRole("dialog",{name:"Search portfolio"})
   await palette.getByRole("searchbox").fill("YourURL")
   await palette.getByRole("link",{name:"YourURL"}).click()
+  const inkVisible=()=>document.getAnimations().some(a=>a.effect?.pseudoElement==="::view-transition-new(root)")
   await page.waitForURL("**/works/yoururl")
+  if(await page.evaluate(()=>Boolean(document.startViewTransition))){
+    await page.waitForFunction(inkVisible,null,{timeout:3000})
+    await page.waitForFunction(()=>!document.documentElement.hasAttribute("data-route-ink"))
+  }
   await page.emulateMedia({colorScheme:"dark"})
   await page.evaluate(()=>localStorage.setItem("theme","dark"))
   await page.reload()
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),"light")
   const scheme=page.getByRole("button",{name:"Toggle color theme"})
-  const inkVisible=()=>document.getAnimations().some(a=>a.effect?.pseudoElement==="::view-transition-new(root)")
   await scheme.click()
   if(await page.evaluate(()=>Boolean(document.startViewTransition))){
     await page.waitForFunction(inkVisible,null,{timeout:3000})
@@ -128,6 +132,9 @@ try {
   assert.equal(await page.evaluate(inkVisible),false)
   await page.waitForSelector('html[data-theme="light"]')
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),"light")
+  await page.locator(".case-next a").click()
+  await page.waitForURL("**/works/lifeos-graphy")
+  assert.equal(await page.evaluate(inkVisible),false)
   await page.goto(base+"/contact")
   await page.getByRole("button",{name:"Copy email"}).click()
   await page.getByText("Email copied.").waitFor()

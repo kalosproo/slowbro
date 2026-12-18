@@ -2,7 +2,7 @@
 import {Lettering} from "@/components/lettering"
 
 
-import Link from "next/link"
+import Link from "@/components/ink-link"
 import {useEffect,useRef,useState,type ReactNode} from "react"
 
 export default function ProjectStack({total,children}:{total:number,children:ReactNode}){
