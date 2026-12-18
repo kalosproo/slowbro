@@ -1,3 +1,4 @@
+import {Lettering} from "@/components/lettering"
 import PortraitIntro from "@/components/portrait-intro"
 import ProjectStack from "@/components/project-stack"
 import Image from "next/image"
@@ -32,7 +33,7 @@ export default function Home() {
       </aside>
     </section>
     <section className="frame statement">
-      <h2>I build tools for the things I do every day. <span>Track my work, plan a trip, or make time to focus.</span></h2>
+      <h2><Lettering>I build tools for the things I do every day.</Lettering> <span className="statement-detail"><Lettering>Track my work, plan a trip, or make time to focus.</Lettering></span></h2>
       <div>{["Next.js","React","TypeScript","Firebase","MongoDB","Vercel"].map(skill=><span key={skill}>{skill}</span>)}</div>
     </section>
     <section className="frame section showcase" id="selected-work" tabIndex={-1}>
@@ -44,7 +45,7 @@ export default function Home() {
     <TechMarquee/>
     <section className="frame section"><SectionHeader title="What I do"/><Rows items={services}/></section>
     <section className="frame section split"><div><SectionHeader title={copy.aiTitle}/><p>{copy.aiBody}</p></div><div><SectionHeader title="Process"/><ol>{process.map(step=><li key={step}>{step}</li>)}</ol></div></section>
-    <section className="frame section"><SectionHeader title="Now" label="Bujji"/><Rows items={now}/></section>
+    <section className="frame section"><SectionHeader title="Now"/><Rows items={now}/></section>
     <section className="frame section split profile"><Image unoptimized src="/photo.webp" width={720} height={720} alt="Rahul Muttukuru"/><div><SectionHeader title={copy.aboutTitle}/><p>{site.summary}</p><ButtonLink href="/about" secondary>More about me</ButtonLink><Resume/></div></section>
     <section className="frame section"><SectionHeader title="FAQ"/><Accordion items={faq}/></section>
     <section className="closing"><a href={"mailto:"+site.email}>{site.email} ↗</a><ButtonLink href="/contact">Get in touch</ButtonLink><div className="signature" aria-hidden="true"><Signature/></div></section>

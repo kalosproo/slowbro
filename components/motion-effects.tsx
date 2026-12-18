@@ -5,7 +5,7 @@ import {usePathname} from "next/navigation"
 
 function attachTypeMotion(){
   const enabled=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)")
-  const selector=".hero-name,.signature,.page-heading h1,.section-heading h2,.statement h2,.prose h2,.stack-bar h2"
+  const selector="h1,h2,h3,.signature"
   let active:HTMLElement|null=null
   let letters:HTMLElement[]=[]
   let frame=0
@@ -26,21 +26,14 @@ function attachTypeMotion(){
     const px=x-box.left
     const py=y-box.top
     if(px<0 || py<0 || px>box.width || py>box.height){reset();return}
-    if(letters.length){
-      const positions=letters.map(letter=>{
-        const rect=letter.getBoundingClientRect()
-        return (x-rect.left-rect.width/2)/rect.width
-      })
-      letters.forEach((letter,i)=>{
-        const lift=active?.classList.contains("signature")
-          ? Math.exp(-9*((px/box.width)-((i+.5)/letters.length))**2)
-          : Math.exp(-1.4*positions[i]**2)
-        letter.style.setProperty("--lift",lift.toFixed(3))
-      })
-    }else{
-      active.style.setProperty("--ink-x",px+"px")
-      active.style.setProperty("--ink-y",py+"px")
-    }
+    const large=active.matches(".signature,.hero-name")
+    const positions=letters.map(letter=>letter.getBoundingClientRect())
+    positions.forEach((rect,i)=>{
+      const dx=(x-rect.left-rect.width/2)
+      const dy=(y-rect.top-rect.height/2)
+      const distance=large ? Math.abs(dx)/(box.width*.32) : Math.hypot(dx/2.2,dy)/Math.max(24,rect.height)
+      letters[i].style.setProperty("--lift",Math.exp(-distance*distance).toFixed(3))
+    })
     active.setAttribute("data-ink","")
   }
   function move(event:PointerEvent){
@@ -101,7 +94,7 @@ export default function MotionEffects() {
             const hero=gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:.5}})
             hero.to(".portrait",{yPercent:13,scale:1.09,ease:"none"},0)
               .to(".hero-name",{yPercent:-28,ease:"none"},0)
-            gsap.from(".statement h2 span",{opacity:.14,scrollTrigger:{trigger:".statement",start:"top 85%",end:"center 50%",scrub:.4}})
+            gsap.from(".statement-detail",{opacity:.74,scrollTrigger:{trigger:".statement",start:"top 85%",end:"center 50%",scrub:.4}})
           }
           for(const art of document.querySelectorAll(".project-feature .project-art, article.page > .project-art")){
             gsap.fromTo(art,{transformPerspective:1100,rotationX:16,rotationY:-7,scale:.9},

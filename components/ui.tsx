@@ -1,3 +1,4 @@
+import {Lettering} from "@/components/lettering"
 import Link from "next/link"
 import {ProjectArt} from "./project-art"
 import {copy, projects} from "@/content/site"
@@ -7,7 +8,7 @@ export function ButtonLink({href, children, secondary=false}: {href:string,child
 }
 
 export function SectionHeader({label, title}: {label?:string,title:string}) {
-  return <header className="section-heading">{label && <p className="eyebrow">{label}</p>}<h2>{title}</h2></header>
+  return <header className="section-heading">{label && <p className="eyebrow">{label}</p>}<h2><Lettering>{title}</Lettering></h2></header>
 }
 
 export function Badge({children}: {children:React.ReactNode}) {
@@ -25,7 +26,7 @@ export function Accordion({items}: {items:readonly (readonly string[])[]}) {
 export function ProjectCard({project}: {project:typeof projects[number]}) {
   return <Link href={'/works/'+project.slug} prefetch={false} className="project">
     <ProjectArt slug={project.slug}/>
-    <div className="project-info"><div><p className="eyebrow"><b className="project-number">{project.number}</b>{project.category}</p><h3>{project.name}</h3></div><span aria-hidden="true">↗</span></div>
+    <div className="project-info"><div><p className="eyebrow"><b className="project-number">{project.number}</b>{project.category}</p><h2><Lettering>{project.name}</Lettering></h2></div><span aria-hidden="true">↗</span></div>
     <p className="muted">{project.description}</p>
   </Link>
 }
@@ -36,10 +37,10 @@ export function ProjectFeature({project}: {project:typeof projects[number]}) {
       <ProjectArt slug={project.slug}/>
       <span className="feature-arrow" aria-hidden="true">↗</span>
     </Link>
-    <div className="feature-notes"><div><p className="eyebrow"><b className="project-number">{project.number}</b>{project.category}</p><h3>{project.name}</h3></div><p>{project.description}</p><ButtonLink href={"/works/"+project.slug} secondary>View case study<span className="sr-only"> for {project.name}</span></ButtonLink></div>
+    <div className="feature-notes"><div><p className="eyebrow"><b className="project-number">{project.number}</b>{project.category}</p><h3><Lettering>{project.name}</Lettering></h3></div><p>{project.description}</p><ButtonLink href={"/works/"+project.slug} secondary>View case study<span className="sr-only"> for {project.name}</span></ButtonLink></div>
   </article>
 }
 
 export function Resume() {
-  return <aside className="resume"><div><p className="eyebrow">PDF</p><h3>Résumé</h3></div><ButtonLink href="/resume.pdf" secondary>{copy.resume}</ButtonLink></aside>
+  return <aside className="resume"><div><p className="eyebrow">PDF</p><h3><Lettering>Résumé</Lettering></h3></div><ButtonLink href="/resume.pdf" secondary>{copy.resume}</ButtonLink></aside>
 }

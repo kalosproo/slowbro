@@ -1,4 +1,6 @@
 "use client"
+import {Lettering} from "@/components/lettering"
+
 
 import Link from "next/link"
 import {useEffect,useRef,useState,type ReactNode} from "react"
@@ -70,7 +72,7 @@ export default function ProjectStack({total,children}:{total:number,children:Rea
   },[total])
   return <div className="project-stack" ref={root}>
     <div className="stack-bar">
-      <h2>Projects</h2>
+      <h2 aria-label="Projects"><Lettering>Projects</Lettering></h2>
       <div className="stack-count" aria-label={`Project ${current} of ${total}`}>
         <span aria-hidden="true" style={{transform:"translateY(-"+(current-1)+"em)"}}>
           {Array.from({length:total},(_,i)=><b key={i}>{i+1}</b>)}

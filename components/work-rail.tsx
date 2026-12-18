@@ -1,4 +1,6 @@
 "use client"
+import {Lettering} from "@/components/lettering"
+
 
 import Link from "next/link"
 import {useRef,useState} from "react"
@@ -19,7 +21,7 @@ export function WorkRail(){
 
   return <section className="work-reel" aria-labelledby="reel-title">
     <div className="frame reel-bar">
-      <h2 className="eyebrow" id="reel-title">Project previews</h2>
+      <h2 className="eyebrow" id="reel-title"><Lettering>Project previews</Lettering></h2>
       <div className="reel-buttons">
         <button onClick={()=>move(-1)} aria-label="Scroll previews left" aria-controls="reel-track">←</button>
         <button onClick={()=>move(1)} aria-label="Scroll previews right" aria-controls="reel-track">→</button>

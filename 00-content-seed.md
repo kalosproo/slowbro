@@ -5,7 +5,7 @@ links. Unknown values stay as TODO markers. Store everything in typed files
 under /content. No hardcoded copy in components.
 
 ## Identity
-- Name: Rahul Muttukuru (nickname "Bujji": footer and "Now" strip only)
+- Name: Rahul Muttukuru
 - Location: Tirupati, Andhra Pradesh, India
 - Positioning: Product & Systems Builder
 - Tagline: "Not building apps. Building solutions."
