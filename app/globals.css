@@ -415,6 +415,11 @@ html {scroll-padding-top:75px}
   [data-opening] .portrait img {visibility:hidden}
   .page-enter:has(.portrait-intro) .portrait img {animation:none}
   [data-opening="count"] :is(.hero-name span,.intro,.poster-links) {animation-play-state:paused}
+  /* The flying portrait sits above the mobile actions until it lands. */
+  @media(max-width:899px){
+    [data-opening] .poster-links {visibility:hidden;animation:none}
+    .poster-links {animation:hero-caption .42s var(--ease) both}
+  }
   [data-opening="reveal"] .portrait-intro::before {animation:intro-away .55s .14s ease both}
   [data-opening="reveal"] :is(.intro-digits,.intro-medallion svg) {animation:intro-away .24s ease both}
   [data-opening="reveal"] .intro-medallion::before {animation:intro-away .24s ease both}
