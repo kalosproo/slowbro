@@ -178,8 +178,6 @@ input,textarea,select {width:100%;min-height:44px;background:var(--bg);color:var
 .project-feature[data-arrived] .feature-preview {animation:feature-reveal 1.05s var(--ease) both}
 .project-feature[data-arrived] .feature-notes {animation:hero-caption .8s var(--ease) 140ms both}
 @keyframes feature-reveal {from{clip-path:inset(15% 4% 0);transform:translateY(38px);opacity:.55}to{clip-path:inset(0);transform:none;opacity:1}}
-.pointer-accent {display:none;position:fixed;top:0;left:0;z-index:9;width:25px;height:25px;margin:-12px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;opacity:0;transition:opacity var(--quick)}
-@media(pointer:fine) and (hover:hover) and (min-width:901px) and (prefers-reduced-motion:no-preference) {.pointer-accent {display:block}.pointer-accent[data-active=true] {opacity:1}}
 @media(max-width:600px) {
   .desktop-nav {display:none}.controls .menu-toggle {display:inline-flex;font-size:.7rem;text-transform:uppercase}
   .feature-preview {aspect-ratio:1.18}
@@ -417,7 +415,7 @@ html {scroll-padding-top:75px}
 :is(.hero-name,.signature) i {display:inline-block;font-style:normal}
 .signature,.hero-name {white-space:nowrap}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  :is(.hero-name,.signature) i {
+  .hero-name i {
     --lift:0;
     translate:0 calc(-.063em * var(--lift));
     color:color-mix(in srgb,currentColor,#9c3107 calc(100% * var(--lift)));
@@ -427,7 +425,7 @@ html {scroll-padding-top:75px}
     color:color-mix(in srgb,white,#301608 calc(100% * var(--lift)));
     text-shadow:0 calc(.023em * var(--lift)) 0 rgb(255 235 205 / var(--lift))
   }
-  :is(.hero-name,.signature)[data-ink] i {transition-duration:.19s}
+  .hero-name[data-ink] i {transition-duration:.19s}
   :is(.page-heading h1,.section-heading h2,.statement h2,.prose h2,.stack-bar h2){
     padding-bottom:.16em;
     margin-bottom:-.16em;
@@ -458,4 +456,40 @@ html {scroll-padding-top:75px}
 }
 @media (hover:none) and (prefers-reduced-motion:no-preference){
   :is(.rows a,.desktop-nav a,.accordion summary,.project h3,.brand):active {color:var(--accent)}
+}
+
+.pointer-accent {display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .signature i {font-weight:600;transition:font-weight .46s var(--ease)}
+  .signature[data-ink] i {font-weight:calc(110 + 790 * var(--lift,0));transition-duration:.22s}
+  [data-pointer] body, [data-pointer] body :is(a,button,summary,.portrait-intro) {cursor:none}
+  [data-pointer] dialog, [data-pointer] body dialog :is(a,button) {cursor:auto}
+  :is(.button,.nav a,.controls button,.poster-links a,.cv a,.stack-bar a,.reel-buttons button,.chips button,.rows a,.footer a,.closing a,.accordion summary,.prose a,.marquee button,form button) {
+    translate:var(--pull-x,0px) var(--pull-y,0px);
+    transition:translate .38s cubic-bezier(.18,.88,.28,1.32),color .24s ease,background-color .25s ease,border-color .25s ease,background-size .42s var(--ease)
+  }
+  .rows a,.prose a {display:inline-block;max-width:100%;overflow-wrap:anywhere}
+  .pointer-accent {
+    display:grid;place-items:center;position:fixed;top:0;left:0;width:0;height:0;z-index:100;
+    pointer-events:none;opacity:0;mix-blend-mode:difference;will-change:transform
+  }
+  [data-pointer] .pointer-accent {opacity:1}
+  .pointer-accent::before,.pointer-accent::after,.pointer-accent span {
+    position:absolute;display:flex;align-items:center;justify-content:center;border-radius:100px;
+    transition:scale .38s var(--ease),opacity .18s ease
+  }
+  .pointer-accent::before {content:"";width:9px;height:9px;background:white}
+  .pointer-accent::after {content:"";width:38px;height:38px;border:1px solid white;opacity:0;scale:.28}
+  .pointer-accent[data-mode="link"]::after {scale:1;opacity:.85}
+  .pointer-accent[data-mode="link"]::before {scale:.64}
+  .pointer-accent span {
+    width:138px;height:46px;gap:9px;white-space:nowrap;opacity:0;scale:.15;
+    translate:var(--offset,0px) 0;background:#fffaf1;color:#261509;
+    font:600 14px var(--display);letter-spacing:-.035em;box-shadow:0 6px 25px #32150033
+  }
+  .pointer-accent b {color:var(--accent);font-size:19px}
+  .pointer-accent[data-mode="project"] {mix-blend-mode:normal}
+  .pointer-accent[data-mode="project"] span {scale:1;opacity:1}
+  .pointer-accent[data-down] :is(span),.pointer-accent[data-down]::after {scale:.84}
+  .pointer-accent[data-down]::before {scale:.55}
 }

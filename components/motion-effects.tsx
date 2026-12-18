@@ -1,5 +1,6 @@
 "use client"
 import {useEffect} from "react"
+import {attachCursor} from "./cursor"
 import {usePathname} from "next/navigation"
 
 function attachTypeMotion(){
@@ -31,7 +32,9 @@ function attachTypeMotion(){
         return (x-rect.left-rect.width/2)/rect.width
       })
       letters.forEach((letter,i)=>{
-        const lift=Math.exp(-1.4*positions[i]**2)
+        const lift=active?.classList.contains("signature")
+          ? Math.exp(-9*((px/box.width)-((i+.5)/letters.length))**2)
+          : Math.exp(-1.4*positions[i]**2)
         letter.style.setProperty("--lift",lift.toFixed(3))
       })
     }else{
@@ -66,6 +69,7 @@ function attachTypeMotion(){
 export default function MotionEffects() {
   const path=usePathname()
   useEffect(()=>{
+    const detachCursor=attachCursor()
     const detachTypeMotion=attachTypeMotion()
     const preference=matchMedia("(prefers-reduced-motion: reduce)")
     const marquee=document.querySelector<HTMLElement>(".marquee")
@@ -118,19 +122,7 @@ export default function MotionEffects() {
       const {default: Lenis}=await import("lenis")
       if(current!==generation || preference.matches) return
       const lenis=new Lenis({autoRaf:true,allowNestedScroll:true})
-      const cursor=document.querySelector<HTMLElement>(".pointer-accent")
-      const pointerMoved=(event:PointerEvent)=>{
-        if(cursor && event.pointerType==="mouse"){
-          cursor.style.translate=event.clientX+"px "+event.clientY+"px"
-          cursor.dataset.active=String(event.target instanceof Element && Boolean(event.target.closest(".project")))
-        }
-      }
-      window.addEventListener("pointermove",pointerMoved,{passive:true})
-      stop=()=>{
-        window.removeEventListener("pointermove",pointerMoved)
-        if(cursor) delete cursor.dataset.active
-        lenis.destroy()
-      }
+      stop=()=>lenis.destroy()
     }
     let engaged=false
     const start=()=>{
@@ -144,6 +136,7 @@ export default function MotionEffects() {
     const changed=()=>void setup()
     preference.addEventListener("change",changed)
     return ()=>{
+      detachCursor()
       detachTypeMotion()
       active=false
       clearTimelines()
@@ -157,5 +150,5 @@ export default function MotionEffects() {
       preference.removeEventListener("change",changed)
     }
   },[path])
-  return <div className="pointer-accent" aria-hidden="true"/>
+  return <div className="pointer-accent" aria-hidden="true"><span>View project <b>↗</b></span></div>
 }
