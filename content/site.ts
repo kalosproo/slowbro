@@ -71,10 +71,11 @@ const catalog: Project[] = [
   },
   {
     slug: "biblibox", name: "Biblibox", category: "Entertainment",
-    description: "Build a personal collection of movies, series and anime.",
-    stack: ["Next.js","Supabase","TMDB"],
+    description: "Log movies, series and anime as you finish them, even without an account.",
+    stack: ["Next.js","TypeScript","Supabase","Firebase Auth","TMDB"],
+    live: "https://biblibox.vercel.app",
     repo: "https://github.com/kalosproo/biblibox",
-    flow: ["Find a title","Read metadata","Save to collection"],
+    flow: ["Log a finished title","Review watch history","Share a public list"],
   },
   {
     slug: "iete-forum-desk", name: "IETE Forum Desk", category: "Civic-tech",
@@ -84,7 +85,7 @@ const catalog: Project[] = [
     flow: ["Plan agenda","Record decisions","Assign follow-ups"],
   },
 ]
-const featured = ["u-do","trailmark","loggy-gig"]
+const featured = ["u-do","trailmark","loggy-gig","biblibox"]
 const ordered = featured.map(slug=>{
   const project=catalog.find(item=>item.slug===slug)
   if(!project) throw new Error("Unknown selected project "+slug)
